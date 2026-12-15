@@ -20,3 +20,9 @@
 .section-head h2 { margin: 0; font-size: 17px; }
 .section-head a { font-size: 14px; font-weight: 600; text-decoration: none; }
 .home-bar-end { display: flex; align-items: center; gap: 4px; }
+.streak { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; padding: 8px 12px; border-radius: 12px;
+  background: var(--surface-2); color: var(--ink-2); font-size: 14px; font-weight: 600; text-decoration: none; }
+.streak svg { color: var(--muted); }
+.streak.on { background: var(--amber-soft); color: var(--amber); }
+.streak.on svg { color: var(--amber); }
+.streak .muted { font-weight: 500; }

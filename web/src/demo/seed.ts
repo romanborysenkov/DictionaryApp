@@ -1,6 +1,6 @@
 // Sample dictionary for the demo build: realistic entries spread over the last days, some already practised.
 import type { Entry, Kind, Level } from '../shared/api/types';
-import type { Card } from '../shared/local/store';
+import type { Card, Review } from '../shared/local/store';
 
 type Row = [en: string, uk: string[], kind: Kind, pos: string, tr: string, level: Level | null, ex: [string, string] | null, tags: string[], daysAgo: number, stab?: [number, number?]];
 
@@ -31,9 +31,23 @@ const ROWS: Row[] = [
 const DAY = 86_400_000;
 const id = (i: number) => `d0000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`;
 
-export function seed(now = Date.now()): { entries: Entry[]; cards: Card[] } {
+// A small deterministic random generator: the demo looks the same on every visit.
+function rng(seedValue: number) {
+  let x = seedValue;
+  return () => { x = (x * 1_103_515_245 + 12_345) % 2_147_483_648; return x / 2_147_483_648; };
+}
+
+// Days (ago) with no practice at all, so the streak and calendar look lived-in.
+const RESTED = new Set([5, 9, 10]);
+// Entries that keep going wrong (for "hardest words").
+const TRICKY = new Set(['thorough', 'look forward to', 'meanwhile', 'reliable']);
+
+export function seed(now = Date.now()): { entries: Entry[]; cards: Card[]; reviews: Review[] } {
   const entries: Entry[] = [];
   const cards: Card[] = [];
+  const reviews: Review[] = [];
+  const rand = rng(7);
+  let n = 0;
   ROWS.forEach(([en, uk, kind, pos, tr, level, ex, tags, daysAgo, stab], i) => {
     const created = new Date(now - daysAgo * DAY - (ROWS.length - i) * 600_000).toISOString();
     entries.push({
@@ -53,5 +67,26 @@ export function seed(now = Date.now()): { entries: Entry[]; cards: Card[] } {
       });
     });
   });
-  return { entries, cards };
+  // an answer log consistent with the cards: practice on most days since each entry was added
+  ROWS.forEach(([en, , , , , , , , daysAgo, stab], i) => {
+    if (!stab) return;
+    for (let ago = daysAgo; ago >= 0; ago--) {
+      if (RESTED.has(ago) || (ago > 0 && rand() < 0.35)) continue;
+      stab.forEach((s, k) => {
+        if (s === undefined || (k === 1 && ago === daysAgo)) return;
+        const times = 1 + Math.floor(rand() * 2);
+        for (let t = 0; t < times; t++) {
+          const r = rand();
+          const rating = (TRICKY.has(en) ? (r < 0.4 ? 1 : r < 0.6 ? 2 : 3) : (r < 0.1 ? 1 : r < 0.25 ? 2 : r < 0.9 ? 3 : 4)) as Review['rating'];
+          const at = now - ago * DAY - (8 + Math.floor(rand() * 10)) * 3_600_000 * (ago === 0 ? 0.05 : 1);
+          reviews.push({
+            id: `e0000000-0000-4000-8000-${String(++n).padStart(12, '0')}`, entry_id: id(i), direction: k === 0 ? 'en_uk' : 'uk_en',
+            rating, mode: (['flashcard', 'type', 'choice', 'listen'] as const)[Math.floor(rand() * 4)],
+            reviewed_at: new Date(at).toISOString(), duration_ms: 3000 + Math.floor(rand() * 12_000),
+          });
+        }
+      });
+    }
+  });
+  return { entries, cards, reviews };
 }

@@ -4,9 +4,11 @@ import { useAuth } from '../app/auth';
 import { useSettings } from '../app/settings';
 import { useEntries } from '../shared/api/entries';
 import { useCards } from '../shared/api/practice';
+import { useActivity } from '../shared/local/hooks';
+import { goalValue, isoDay, streaks } from '../shared/stats/stats';
 import { plan } from '../shared/practice/session';
 import { startOfDay } from '../shared/dates';
-import { BookIcon, GearIcon, LayersIcon, PlayIcon, PlusIcon } from '../shared/ui/icons';
+import { BookIcon, FlameIcon, GearIcon, LayersIcon, PlayIcon, PlusIcon } from '../shared/ui/icons';
 import { EntryRow } from './EntryRow';
 import { Logo } from '../shared/ui/Logo';
 import { SyncBadge } from '../shared/ui/SyncBadge';
@@ -39,11 +41,14 @@ export function HomePage() {
   const p = cards.data ? plan({ entries: items, cards: cards.data, settings }) : null;
   const toDo = p ? Math.min(settings.study.sessionSize, p.due + p.fresh) : 0;
   const total = entries.data?.counts.all ?? 0;
-  const today = startOfDay().getTime();
-  const weekAgo = today - 6 * 86_400_000;
-  const addedToday = items.filter((e) => new Date(e.created_at).getTime() >= today).length;
+  const weekAgo = startOfDay().getTime() - 6 * 86_400_000;
   const addedWeek = items.filter((e) => new Date(e.created_at).getTime() >= weekAgo).length;
-  const goal = settings.study.newPerDay;
+  const activity = useActivity();
+  const kind = settings.goal.kind;
+  const goal = settings.goal[kind];
+  const today = activity?.get(isoDay(new Date()));
+  const done = today ? goalValue(today, kind) : 0;
+  const streak = activity ? streaks(activity) : null;
   const date = new Date().toLocaleDateString(i18n.language === 'uk' ? 'uk-UA' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
@@ -72,13 +77,20 @@ export function HomePage() {
         <div className="home-grid">
           <section className="card today">
             <div className="today-top">
-              <GoalRing value={addedToday} goal={goal} label={`${t('home2.added_today')}: ${addedToday} / ${goal}`} />
+              <GoalRing value={done} goal={goal} label={`${t('goal.title')} · ${t(`goal.kind.${kind}`)}: ${done} / ${goal}`} />
               <div>
-                <div className="eyebrow">{t('home2.added_today')}</div>
-                <div className="today-title">{addedToday >= goal ? t('home2.goal_done') : t('home2.goal_left', { n: goal - addedToday })}</div>
+                <div className="eyebrow">{t('goal.title')} · {t(`goal.kind.${kind}`)}</div>
+                <div className="today-title">{done >= goal ? t('goal.done') : t('goal.left', { what: t(`goal.unit_${kind}`, { count: goal - done }) })}</div>
                 <div className="today-sub">{t('home2.in_dict', { count: total })}<br />{t('home2.this_week', { count: addedWeek })}</div>
               </div>
             </div>
+            {streak && (
+              <Link to="/stats" className={`streak${streak.todayDone ? ' on' : ''}`}>
+                <FlameIcon size={18} />
+                <span>{streak.current > 0 ? t('goal.streak', { count: streak.current }) : t('goal.streak_none')}</span>
+                {streak.current > 0 && !streak.todayDone && <span className="muted">· {t('goal.streak_keep')}</span>}
+              </Link>
+            )}
             <Link to="/train" className="btn primary wide big"><PlayIcon />{toDo > 0 ? t('home2.start_count', { count: toDo }) : t('home2.start')}</Link>
             {p && <p className="muted small center">{p.due > 0 ? t('home2.due_today', { count: p.due }) : t('home2.all_caught_up')}</p>}
           </section>

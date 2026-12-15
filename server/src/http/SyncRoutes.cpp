@@ -62,7 +62,7 @@ void applyOp(pqxx::work& tx, const std::string& userId, const crow::json::rvalue
 
 void registerSyncRoutes(crow::SimpleApp& app, Services& s)
 {
-    // Changes after `since` (0 = everything): entries (deleted ones as {id, deleted: true}) and cards, at most `limit`
+    // Changes after `since` (0 = everything): entries (deleted ones as {id, deleted: true}), cards and answers, at most `limit`
     // (default 1000) changes; `more` says to ask again from `cursor`. `reset` means the device's cursor is unknown
     // here (the database was restored): start over from 0.
     CROW_ROUTE(app, "/api/v1/sync").methods(crow::HTTPMethod::GET)([&s](const crow::request& req) {
@@ -84,11 +84,12 @@ void registerSyncRoutes(crow::SimpleApp& app, Services& s)
             const long long top = last[1].as<bool>() ? last[0].as<long long>() : 0;
             if (since > top) {
                 tx.commit();
-                return rawJson(200, R"({"reset": true, "entries": [], "cards": [], "cursor": 0, "more": false})");
+                return rawJson(200, R"({"reset": true, "entries": [], "cards": [], "reviews": [], "cursor": 0, "more": false})");
             }
             const auto window = tx.exec("SELECT max(n), count(*) FROM (SELECT n FROM ("
                                         "  SELECT sync_seq AS n FROM entries WHERE user_id = $1 AND sync_seq > $2 "
-                                        "  UNION ALL SELECT sync_seq FROM cards WHERE user_id = $1 AND sync_seq > $2) x ORDER BY n LIMIT $3) y",
+                                        "  UNION ALL SELECT sync_seq FROM cards WHERE user_id = $1 AND sync_seq > $2 "
+                                        "  UNION ALL SELECT sync_seq FROM review_log WHERE user_id = $1 AND sync_seq > $2) x ORDER BY n LIMIT $3) y",
                                         pqxx::params{p.userId, since, limit})
                                     .one_row();
             const long long count = window[1].as<long long>();
@@ -100,7 +101,11 @@ void registerSyncRoutes(crow::SimpleApp& app, Services& s)
                                       " ELSE json_build_object('id', e.id, 'deleted', true) END ORDER BY e.sync_seq) "
                                   "  FROM entries e WHERE e.user_id = $1 AND e.sync_seq > $2 AND e.sync_seq <= $3), '[]'::json), "
                                   "'cards', COALESCE((SELECT json_agg(" + kCardJson + " ORDER BY c.sync_seq) "
-                                  "  FROM cards c WHERE c.user_id = $1 AND c.sync_seq > $2 AND c.sync_seq <= $3), '[]'::json)"
+                                  "  FROM cards c WHERE c.user_id = $1 AND c.sync_seq > $2 AND c.sync_seq <= $3), '[]'::json), "
+                                  "'reviews', COALESCE((SELECT json_agg(json_build_object('id', r.id, 'entry_id', r.entry_id, "
+                                  "  'direction', r.direction, 'rating', r.rating, 'mode', r.mode, 'duration_ms', r.duration_ms, "
+                                  "  'reviewed_at', to_char(r.reviewed_at AT TIME ZONE 'UTC', " + kTime + ")) ORDER BY r.sync_seq) "
+                                  "  FROM review_log r WHERE r.user_id = $1 AND r.sync_seq > $2 AND r.sync_seq <= $3), '[]'::json)"
                                   ")::text",
                                   pqxx::params{p.userId, since, upto, count == limit})
                                  .one_row();

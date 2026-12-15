@@ -76,6 +76,8 @@ Config Config::load(const std::string& dotenvPath)
     if (auto v = get("DICT_JWT_SECRET")) c.jwtSecret = *v;
     if (auto v = get("DICT_PUBLIC_URL")) c.publicUrl = *v;
     if (auto v = get("DICT_GOOGLE_CLIENT_ID")) c.googleClientId = *v;
+    if (auto v = get("DICT_VAPID_SUBJECT")) c.vapidSubject = *v;
+    if (auto v = get("DICT_REMINDER_INTERVAL")) c.reminderIntervalSec = toInt("DICT_REMINDER_INTERVAL", *v);
     if (auto v = get("DICT_ALLOW_SIGNUP")) c.allowSignup = (*v == "1" || *v == "true");
 
     if (c.env == "prod" && c.jwtSecret.size() < 32)

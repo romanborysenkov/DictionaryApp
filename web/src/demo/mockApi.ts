@@ -30,13 +30,14 @@ export async function demoFetch(path: string, method: string, body: unknown): Pr
   }
   if (p === '/sync') {
     const since = Number(url.searchParams.get('since') ?? 0);
-    if (since === 0) { const s = seed(); return json(200, { reset: false, cursor: 1, more: false, entries: s.entries, cards: s.cards }); }
-    return json(200, { reset: false, cursor: since, more: false, entries: [], cards: [] });
+    if (since === 0) { const s = seed(); return json(200, { reset: false, cursor: 1, more: false, entries: s.entries, cards: s.cards, reviews: s.reviews }); }
+    return json(200, { reset: false, cursor: since, more: false, entries: [], cards: [], reviews: [] });
   }
   if (p === '/sync/push') {
     const ops = (body as { ops: { id: string }[] }).ops;
     return json(200, { results: ops.map((o) => ({ id: o.id, ok: true })) });
   }
+  if (p.startsWith('/push')) return fail(400, 'demo', 'У демо сповіщень немає');
   if (p === '/files') return fail(400, 'demo', 'У демо картинки не зберігаються');
   return fail(404, 'not_found', 'Немає в демо');
 }

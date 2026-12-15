@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { Entry, EntryList, Kind, Status } from '../api/types';
 import { KINDS } from '../api/types';
-import { allCards, allEntries, derive, getState, getVersion, subscribe, type Card } from './store';
+import { allCards, allEntries, allReviews, derive, getState, getVersion, subscribe, type Card } from './store';
+import { dailyActivity, type Day } from '../stats/stats';
 
 export const useStoreVersion = () => useSyncExternalStore(subscribe, getVersion);
 export const useSyncState = () => { useStoreVersion(); return getState(); };
@@ -53,6 +54,14 @@ export function useEntry(id: string | undefined): { data: Entry | undefined; isE
 export function useCardsList(): Card[] | undefined {
   const v = useStoreVersion();
   return useMemo(() => (getState().ready ? [...allCards().values()] : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [v]);
+}
+
+/** Activity per local day (answers, correct answers, time, added entries), recomputed when the store changes. */
+export function useActivity(): Map<string, Day> | undefined {
+  const v = useStoreVersion();
+  return useMemo(() => (getState().ready ? dailyActivity(allEntries().values(), allReviews().values()) : undefined),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [v]);
 }

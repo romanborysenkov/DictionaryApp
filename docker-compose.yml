@@ -33,6 +33,7 @@ services:
       DICT_PUBLIC_URL: ${DICT_PUBLIC_URL:-http://localhost:5190}
       DICT_GOOGLE_CLIENT_ID: ${DICT_GOOGLE_CLIENT_ID:-}
       DICT_ALLOW_SIGNUP: ${DICT_ALLOW_SIGNUP:-0}
+      DICT_VAPID_SUBJECT: ${DICT_VAPID_SUBJECT:-}
     ports:
       - "8090:8090"
     volumes:

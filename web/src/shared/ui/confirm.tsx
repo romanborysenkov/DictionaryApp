@@ -11,7 +11,7 @@ function Dialog({ text, ok, danger, done }: { text: string; ok: string; danger: 
       <p>{text}</p>
       <div className="confirm-actions">
         <button type="button" className="btn" onClick={() => done(false)}>{i18n.t('common.cancel')}</button>
-        <button type="button" className={`btn ${danger ? 'danger-solid' : 'primary'}`} autoFocus onClick={() => done(true)}>{ok}</button>
+        <button type="button" className={`btn confirm-ok ${danger ? 'danger-solid' : 'primary'}`} autoFocus onClick={() => done(true)}>{ok}</button>
       </div>
     </dialog>
   );

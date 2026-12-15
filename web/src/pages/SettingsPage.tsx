@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { api } from '../shared/api/client';
 import type { Me } from '../shared/api/types';
-import { ACCENTS, type Settings } from '../shared/settings/model';
+import { ACCENTS, GOAL_KINDS, GOAL_LIMITS, type Settings } from '../shared/settings/model';
 import { errorText } from '../shared/errorText';
 import { useAuth } from '../app/auth';
 import { useSettings } from '../app/settings';
@@ -11,6 +11,7 @@ import { LogoutIcon, SpeakerIcon } from '../shared/ui/icons';
 import { Segmented } from '../shared/ui/Segmented';
 import { useInstall } from '../shared/install';
 import { canSpeak, speak } from '../shared/speech';
+import { RemindersSection } from './RemindersSection';
 
 function InterfaceSection() {
   const { t } = useTranslation();
@@ -94,6 +95,30 @@ function StudySection() {
           ]} />
         <p className="muted small setting-note">{t('settings2.strict_hint')}</p>
       </div>
+    </section>
+  );
+}
+
+function GoalSection() {
+  const { t } = useTranslation();
+  const { settings, update } = useSettings();
+  const goal = settings.goal;
+  const [min, max] = GOAL_LIMITS[goal.kind];
+  const setGoal = (patch: Partial<Settings['goal']>) => update((s) => ({ ...s, goal: { ...s.goal, ...patch } }));
+  return (
+    <section className="card">
+      <h2>{t('settings3.goal')}</h2>
+      <div className="setting">
+        <span className="setting-label">{t('settings3.goal_kind')}</span>
+        <Segmented label={t('settings3.goal_kind')} value={goal.kind} onChange={(kind) => setGoal({ kind })}
+          options={GOAL_KINDS.map((k) => ({ value: k, label: t(`goal.kind.${k}`) }))} />
+      </div>
+      <label className="setting">
+        <span className="setting-label">{t('settings3.goal_amount')}</span>
+        <input className="num" type="number" min={min} max={max} step={goal.kind === 'reviews' ? 5 : 1} value={goal[goal.kind]}
+          onChange={(e) => setGoal({ [goal.kind]: Number(e.target.value) || min })} />
+      </label>
+      <p className="muted small setting-note">{t('settings3.goal_hint')}</p>
     </section>
   );
 }
@@ -194,9 +219,10 @@ export function SettingsPage() {
       <h1 className="page-title">{t('nav.settings')}</h1>
       <InterfaceSection />
       <StudySection />
+      <GoalSection />
+      <RemindersSection />
       <AudioSection />
       <AccountSection />
-      <p className="muted small">{t('settings.more_soon')}</p>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 # Build context: repository root (needs server/ and db/migrations).
 FROM debian:bookworm-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential cmake ninja-build git ca-certificates pkg-config libpq-dev libasio-dev libsodium-dev libcurl4-openssl-dev \
+        build-essential cmake ninja-build git ca-certificates pkg-config libpq-dev libasio-dev libsodium-dev libcurl4-openssl-dev libssl-dev \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY server/ server/
@@ -10,7 +10,7 @@ ARG BUILD_JOBS=2
 RUN cmake -S server -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel ${BUILD_JOBS}
 
 FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends libpq5 libsodium23 libcurl4 ca-certificates curl \
+RUN apt-get update && apt-get install -y --no-install-recommends libpq5 libsodium23 libcurl4 libssl3 ca-certificates curl \
     && rm -rf /var/lib/apt/lists/* && useradd --system --home /app dict
 WORKDIR /app
 COPY --from=build /src/build/dict_server /app/dict_server

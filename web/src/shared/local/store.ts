@@ -16,6 +16,8 @@ export type ReviewOp = {
   id: string; entry_id: string; direction: Direction; rating: 1 | 2 | 3 | 4; mode: 'flashcard' | 'type' | 'choice' | 'listen';
   reviewed_at: string; duration_ms: number; card: CardMemory;
 };
+/** One answer as kept for statistics (the card state is not needed there). */
+export type Review = Omit<ReviewOp, 'card'>;
 type Op =
   | { seq?: number; id: string; type: 'entry_put'; entry: EntryInput & { id: string } }
   | { seq?: number; id: string; type: 'entry_delete'; entry_id: string }
@@ -37,6 +39,7 @@ let db: IDBDatabase | null = null;
 let userId: string | null = null;
 let entries = new Map<string, LocalEntry>();
 let cards = new Map<string, Card>();
+let reviews = new Map<string, Review>();
 let outbox: Op[] = [];
 let cursor = 0;
 let state: SyncState = { ready: false, online: navigator.onLine, syncing: false, pending: 0, lastSyncAt: null, error: null, problems: new Map() };
@@ -57,6 +60,7 @@ export const getVersion = () => version;
 export const getState = () => state;
 export const allEntries = () => entries;
 export const allCards = () => cards;
+export const allReviews = () => reviews;
 
 /** Learning status and per-direction progress, from the cards (the same rule as the server). */
 export function derive(e: LocalEntry): Entry {
@@ -90,12 +94,13 @@ export async function start(uid: string) {
   const d = await openDb(uid);
   if (userId !== uid) { d.close(); return; }
   db = d;
-  const [es, cs, ops, cur, problems] = await Promise.all([
-    getAll<LocalEntry>(d, 'entries'), getAll<StoredCard>(d, 'cards'), getAll<Op>(d, 'outbox'),
+  const [es, cs, rs, ops, cur, problems] = await Promise.all([
+    getAll<LocalEntry>(d, 'entries'), getAll<StoredCard>(d, 'cards'), getAll<Review>(d, 'reviews'), getAll<Op>(d, 'outbox'),
     getMeta<number>(d, 'cursor'), getMeta<[string, string][]>(d, 'problems'),
   ]);
   entries = new Map(es.map((e) => [e.id, e]));
   cards = new Map(cs.map(({ key, ...c }) => [key, c]));
+  reviews = new Map(rs.map((r) => [r.id, r]));
   outbox = ops.sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
   cursor = cur ?? 0;
   state = { ...state, ready: true, online: navigator.onLine, problems: new Map(problems ?? []) };
@@ -119,6 +124,7 @@ export function stop() {
   userId = null;
   entries = new Map();
   cards = new Map();
+  reviews = new Map();
   outbox = [];
   cursor = 0;
   state = { ...state, ready: false, syncing: false, lastSyncAt: null, error: null, problems: new Map() };
@@ -142,7 +148,8 @@ async function adoptOldOutbox() {
   if (!raw) return;
   try {
     const old = JSON.parse(raw) as ReviewOp[];
-    await enqueue(old.map((r) => ({ id: crypto.randomUUID(), type: 'review' as const, review: r })), []);
+    await enqueue(old.map((r) => ({ id: crypto.randomUUID(), type: 'review' as const, review: r })), old.map((r) => ({ store: 'reviews' as const, put: asLogged(r) })));
+    for (const r of old) reviews.set(r.id, asLogged(r));
   } catch { /* unreadable: drop it */ }
   kv.remove('dict.outbox');
 }
@@ -217,12 +224,15 @@ export async function deleteEntry(id: string) {
   await enqueue([{ id: crypto.randomUUID(), type: 'entry_delete', entry_id: id }], writes);
 }
 
+const asLogged = ({ card: _card, ...r }: ReviewOp): Review => { void _card; return r; };
+
 export async function addReview(r: ReviewOp) {
   const key = cardKey(r.entry_id, r.direction);
   const before = cards.get(key);
   const card: Card = { ...r.card, entry_id: r.entry_id, direction: r.direction, created_at: before?.created_at ?? r.reviewed_at };
   cards.set(key, card);
-  await enqueue([{ id: r.id, type: 'review', review: r }], [{ store: 'cards', put: { ...card, key } }]);
+  reviews.set(r.id, asLogged(r));
+  await enqueue([{ id: r.id, type: 'review', review: r }], [{ store: 'cards', put: { ...card, key } }, { store: 'reviews', put: asLogged(r) }]);
 }
 
 // ——— sync ———
@@ -273,7 +283,10 @@ async function push(myDb: IDBDatabase) {
   }
 }
 
-type PullPage = { reset: boolean; cursor: number; more: boolean; entries: (Entry | { id: string; deleted: true })[]; cards: Card[] };
+type PullPage = {
+  reset: boolean; cursor: number; more: boolean; entries: (Entry | { id: string; deleted: true })[]; cards: Card[];
+  reviews?: Review[]; // absent from servers older than stage 4
+};
 
 async function pull(myDb: IDBDatabase) {
   for (let guard = 0; guard < 1000 && db === myDb; guard++) {
@@ -286,6 +299,9 @@ async function pull(myDb: IDBDatabase) {
       for (const id of [...entries.keys()]) if (!keep.has(id)) entries.delete(id);
       cards = new Map();
       writes.push({ store: 'cards', clear: true });
+      const queued = new Set(outbox.flatMap((o) => (o.type === 'review' ? [o.review.id] : [])));
+      for (const id of [...reviews.keys()]) if (!queued.has(id)) reviews.delete(id);
+      writes.push({ store: 'reviews', clear: true }, ...[...reviews.values()].map((r) => ({ store: 'reviews' as const, put: r })));
       for (const id of keep) writes.push({ store: 'entries', put: entries.get(id) });
       cursor = 0;
       await write(myDb, [{ store: 'entries', clear: true }, ...writes, { store: 'meta', key: 'cursor', value: 0 }]);
@@ -316,10 +332,15 @@ async function pull(myDb: IDBDatabase) {
       cards.set(key, card);
       writes.push({ store: 'cards', put: { ...card, key } });
     }
+    for (const r of page.reviews ?? []) {
+      const review: Review = { id: r.id, entry_id: r.entry_id, direction: r.direction, rating: r.rating, mode: r.mode, reviewed_at: r.reviewed_at, duration_ms: r.duration_ms };
+      reviews.set(r.id, review);
+      writes.push({ store: 'reviews', put: review });
+    }
     cursor = page.cursor;
     writes.push({ store: 'meta', key: 'cursor', value: cursor });
     await write(myDb, writes);
-    if (page.entries.length || page.cards.length) notify();
+    if (page.entries.length || page.cards.length || page.reviews?.length) notify();
     if (!page.more) return;
   }
 }

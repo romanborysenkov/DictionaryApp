@@ -32,6 +32,7 @@ endif()
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SODIUM REQUIRED IMPORTED_TARGET libsodium)
 pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl)
+find_package(OpenSSL 3 REQUIRED) # Web Push: P-256 keys, ECDH, ECDSA, AES-GCM
 
 add_executable(dict_server
     src/main.cpp
@@ -40,6 +41,7 @@ add_executable(dict_server
     src/core/Db.cpp
     src/core/HttpClient.cpp
     src/core/Migrator.cpp
+    src/core/WebPush.cpp
     src/auth/Auth.cpp
     src/auth/Jwt.cpp
     src/http/Api.cpp
@@ -50,9 +52,11 @@ add_executable(dict_server
     src/http/Store.cpp
     src/http/FileRoutes.cpp
     src/http/SettingsRoutes.cpp
+    src/http/PushRoutes.cpp
+    src/http/Reminders.cpp
     src/http/SystemRoutes.cpp
 )
 target_include_directories(dict_server PRIVATE src)
 target_compile_definitions(dict_server PRIVATE DICT_VERSION="${PROJECT_VERSION}")
 target_compile_options(dict_server PRIVATE -Wall -Wextra)
-target_link_libraries(dict_server PRIVATE Crow::Crow pqxx PkgConfig::SODIUM PkgConfig::CURL)
+target_link_libraries(dict_server PRIVATE Crow::Crow pqxx PkgConfig::SODIUM PkgConfig::CURL OpenSSL::Crypto)

@@ -1,11 +1,12 @@
-// A small promise wrapper over IndexedDB: one database per user, four stores.
+// A small promise wrapper over IndexedDB: one database per user, five stores.
 //   entries  — dictionary entries as the server sends them (key: id)
 //   cards    — practice cards (key: "entryId:direction")
+//   reviews  — every answer, from all devices (key: id): statistics are counted from it
 //   outbox   — changes waiting for the server, in order (auto key)
 //   meta     — sync cursor and the like (key → value)
 
-export type StoreName = 'entries' | 'cards' | 'outbox' | 'meta';
-const VERSION = 1;
+export type StoreName = 'entries' | 'cards' | 'reviews' | 'outbox' | 'meta';
+const VERSION = 2; // 2: reviews
 
 export const dbName = (userId: string) => `dict-${userId}`;
 
@@ -18,6 +19,7 @@ export function openDb(userId: string): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains('cards')) db.createObjectStore('cards', { keyPath: 'key' });
       if (!db.objectStoreNames.contains('outbox')) db.createObjectStore('outbox', { keyPath: 'seq', autoIncrement: true });
       if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+      if (!db.objectStoreNames.contains('reviews')) db.createObjectStore('reviews', { keyPath: 'id' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -56,8 +58,8 @@ export function getMeta<T>(db: IDBDatabase, key: string): Promise<T | undefined>
 
 // Several writes in one transaction: all or nothing.
 export type Write =
-  | { store: 'entries' | 'cards' | 'outbox'; put: unknown }
-  | { store: 'entries' | 'cards' | 'outbox'; delete: IDBValidKey }
+  | { store: 'entries' | 'cards' | 'reviews' | 'outbox'; put: unknown }
+  | { store: 'entries' | 'cards' | 'reviews' | 'outbox'; delete: IDBValidKey }
   | { store: 'meta'; key: string; value: unknown }
   | { store: StoreName; clear: true };
 

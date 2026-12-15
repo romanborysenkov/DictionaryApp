@@ -33,6 +33,7 @@ check "push ops"              200 "$(code -b jar "${H[@]}" -X POST $B/sync/push 
 check "results"               "o1:True o2:False o3:True o4:True o5:False o6:False" "$(field "' '.join(r['id']+':'+str(r['ok']) for r in d['results'])")"
 check "duplicate reason"      "duplicate" "$(field "d['results'][1]['code']")"
 check "pull after push"       "outcome reliable | 1" "$(code -b jar "$B/sync?since=$C1" >/dev/null; field "' '.join(sorted(e['text_en'] for e in d['entries'])) + ' | ' + str(len(d['cards']))")"
+check "answer in pull"        "bbbbbbbb-0000-4000-8000-000000000001 3 2026-01-10T10:00:00.000Z" "$(field "' '.join(str(d['reviews'][0][k]) for k in ('id','rating','reviewed_at'))")"
 check "update applied"        "['результат', 'наслідок']" "$(field "[e for e in d['entries'] if e['id']=='$A'][0]['translations']")"
 check "offline entry kept id" "['work']" "$(field "[e for e in d['entries'] if e['id']=='$C'][0]['tags']")"
 C2=$(field "d['cursor']")
@@ -42,6 +43,6 @@ check "edit after delete"     "True" "$(code -b jar "${H[@]}" -X POST $B/sync/pu
 check "delete wins"           404 "$(code -b jar $B/entries/$A)"
 check "PUT creates by id"     200 "$(code -b jar "${H[@]}" -X PUT $B/entries/aaaaaaaa-0000-4000-8000-0000000000ee -d '{"text_en":"thorough","translations":["ретельний"]}')"
 check "paging"                "1 True" "$(code -b jar "$B/sync?since=0&limit=1" >/dev/null; field "len(d['entries'])+len(d['cards']), d['more']" | tr -d '(),')"
-check "full pull"             "3 1" "$(code -b jar "$B/sync?since=0" >/dev/null; field "len(d['entries']), len(d['cards'])" | tr -d '(),')"
+check "full pull"             "3 1 1" "$(code -b jar "$B/sync?since=0" >/dev/null; field "len(d['entries']), len(d['cards']), len(d['reviews'])" | tr -d '(),')"
 check "unknown cursor resets" "True" "$(code -b jar "$B/sync?since=999999999" >/dev/null; field "d['reset']")"
 exit $FAIL

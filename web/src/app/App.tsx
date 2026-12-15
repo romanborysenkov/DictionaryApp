@@ -17,6 +17,7 @@ import { EntryFormPage } from '../pages/dictionary/EntryFormPage';
 import { BulkPage } from '../pages/dictionary/BulkPage';
 import { TrainPage } from '../pages/train/TrainPage';
 import { SessionPage } from '../pages/train/SessionPage';
+import { StatsPage } from '../pages/stats/StatsPage';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, networkMode: 'always' }, mutations: { networkMode: 'always' } } });
 
@@ -43,7 +44,7 @@ function Gate() {
         <Route path="dictionary/:id/edit" element={<EntryFormPage key="edit" />} />
         <Route path="train" element={<TrainPage />} />
         <Route path="sets" element={<PlaceholderPage kind="sets" stage={5} />} />
-        <Route path="stats" element={<PlaceholderPage kind="stats" stage={4} />} />
+        <Route path="stats" element={<StatsPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

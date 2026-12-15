@@ -3,6 +3,7 @@
 #include "core/Db.h"
 #include "core/Log.h"
 #include "core/Migrator.h"
+#include "http/Reminders.h"
 #include "http/Routes.h"
 
 #include <crow.h>
@@ -43,7 +44,7 @@ int main(int argc, char** argv)
         if (config.autoMigrate)
             migrator.migrate();
 
-        http::Services services{config, pool, migrator};
+        http::Services services{config, pool, migrator, http::loadVapidKeys(pool)};
         crow::SimpleApp app;
         app.loglevel(crow::LogLevel::Warning);
         http::registerAuthRoutes(app, services);
@@ -52,10 +53,14 @@ int main(int argc, char** argv)
         http::registerPracticeRoutes(app, services);
         http::registerSyncRoutes(app, services);
         http::registerFileRoutes(app, services);
+        http::registerPushRoutes(app, services);
         http::registerSystemRoutes(app, services); // last: owns the catch-all 404
 
         log::info("http", "listening on " + config.bindAddress + ":" + std::to_string(config.httpPort));
+        http::ReminderJob reminders(services);
+        reminders.start();
         app.bindaddr(config.bindAddress).port(config.httpPort).concurrency(config.httpThreads).run(); // blocks; Ctrl+C stops it
+        reminders.stop();
         log::info("main", "stopped");
         return 0;
     } catch (const std::exception& e) {

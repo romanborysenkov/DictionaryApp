@@ -73,6 +73,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 }
 input.num { width: 88px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-field); border: 1px solid var(--line); background: var(--surface-2); font-size: 16px; color: var(--ink); }
 input.num:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input.num.time { width: auto; min-width: 120px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .setting-note { flex-basis: 100%; margin: 0; }
 /* A checkbox drawn as a switch. */

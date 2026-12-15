@@ -64,3 +64,34 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') return event.respondWith(page(request));
   event.respondWith(asset(request));
 });
+
+/* Reminders (Web Push). The server sends {title, body, url, tag}; an empty push still shows a generic reminder. */
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch { data = { body: event.data ? event.data.text() : '' }; }
+  event.waitUntil(self.registration.showNotification(data.title || 'Dictionary', {
+    body: data.body || '',
+    icon: '/icon-192.png',
+    badge: '/icon-192.png',
+    tag: data.tag || 'reminder',
+    renotify: true,
+    data: { url: data.url || '/train' },
+  }));
+});
+
+// A tap opens the app at the given page: an open window is reused, otherwise a new one.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = new URL(event.notification.data?.url || '/', self.location.origin).href;
+  event.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const w of wins) {
+      if (new URL(w.url).origin === self.location.origin) {
+        await w.focus();
+        if ('navigate' in w) await w.navigate(url).catch(() => undefined);
+        return;
+      }
+    }
+    await self.clients.openWindow(url);
+  })());
+});
