@@ -25,7 +25,8 @@
   flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
   color: var(--ink-2); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
 }
-.chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip.on { background: var(--accent); border-color: var(--edge); color: var(--on-accent); }
+[data-theme="dark"] .chip.on { border-color: var(--accent); }
 .chip .count { opacity: .7; font-weight: 500; }
 .value-chip {
   display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px 0 12px; border-radius: 999px;
@@ -40,14 +41,14 @@
 /* Search field. */
 .search {
   display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; background: var(--surface);
-  border: 1px solid var(--line); border-radius: 14px; color: var(--muted);
+  border: var(--edge-w) solid var(--edge); border-radius: 14px; color: var(--muted);
 }
 .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .search input { border: 0; outline: 0; background: none; font-size: 16px; flex: 1; min-width: 0; color: var(--ink); }
 
 /* Lists of rows inside a card. */
 .group-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 14px 4px 6px; }
-.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.list { background: var(--surface); border: var(--edge-w) solid var(--edge); border-radius: var(--radius-card); overflow: hidden; }
 .row {
   display: flex; align-items: center; gap: 12px; padding: 11px 14px; text-decoration: none; color: inherit;
   border-top: 1px solid var(--surface-2); min-height: 44px;
@@ -68,13 +69,13 @@ a.row:hover { background: var(--surface-2); }
 /* Floating add button (phone). */
 .fab {
   position: fixed; right: 18px; bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom)); width: 58px; height: 58px; border-radius: 20px;
-  background: var(--accent); color: var(--on-accent); display: none; place-items: center; box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--accent); color: var(--on-accent); display: none; place-items: center; border: var(--edge-w) solid var(--edge); box-shadow: var(--pop-sm);
   z-index: 5;
 }
 
 /* Forms. */
 .field select, .field textarea {
-  min-height: 46px; padding: 10px 14px; border-radius: var(--radius-field); border: 1px solid var(--line); background: var(--surface-2);
+  min-height: 46px; padding: 10px 14px; border-radius: var(--radius-field); border: 1px solid var(--line); background: var(--surface);
   font-size: 16px; font-weight: 400; color: var(--ink); width: 100%; box-sizing: border-box;
 }
 .field textarea { resize: vertical; line-height: 1.5; }
@@ -82,7 +83,7 @@ a.row:hover { background: var(--surface-2); }
 .field .hint { font-weight: 400; color: var(--muted); }
 .field.big input { font-size: 20px; font-weight: 650; min-height: 52px; }
 .chip-input {
-  display: flex; flex-wrap: wrap; gap: 6px; padding: 7px; border-radius: var(--radius-field); border: 1px solid var(--line); background: var(--surface-2);
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 7px; border-radius: var(--radius-field); border: 1px solid var(--line); background: var(--surface);
 }
 .chip-input:focus-within { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
 .chip-input input { border: 0; background: none; outline: 0; font-size: 16px; flex: 1; min-width: 120px; height: 32px; padding: 0 6px; color: var(--ink); }
@@ -104,8 +105,8 @@ a.row:hover { background: var(--surface-2); }
 .empty h2 { margin-bottom: 6px; }
 
 /* Progress bars. */
-.bar-track { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+.bar-track { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; background: var(--accent); }
 
 /* A notice line (note, hint). */
 .note-box { font-size: 14px; color: var(--ink-2); background: var(--amber-soft); border-radius: 12px; padding: 10px 12px; margin: 0; white-space: pre-line; }
@@ -149,10 +150,17 @@ a.row:hover { background: var(--surface-2); }
 
 /* Confirmation dialog. */
 dialog.confirm {
-  border: 0; border-radius: var(--radius-card); padding: 20px; width: min(92vw, 400px); background: var(--surface); color: var(--ink);
+  border: var(--edge-w) solid var(--edge); border-radius: var(--radius-card); padding: 20px; width: min(92vw, 400px); background: var(--surface); color: var(--ink);
   box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
 }
 dialog.confirm::backdrop { background: rgba(20, 20, 28, .45); }
 dialog.confirm p { margin: 0 0 18px; font-size: 16px; line-height: 1.45; }
 .confirm-actions { display: flex; gap: 10px; justify-content: flex-end; }
 .btn.danger-solid { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* A highlighter stroke under key words (yellow in «Зошит», peach in «Вечір»). */
+.mark { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--mark) 75%, transparent) 58%); padding: 0 2px; }
+[data-theme="dark"] .mark { background: none; color: var(--mark); padding: 0; }
+.word-font { font-family: var(--font-word); }
+/* A button that looks like a link. */
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--accent-ink); font: 600 14px var(--font-ui); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

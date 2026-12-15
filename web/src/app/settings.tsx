@@ -13,6 +13,7 @@ type SettingsState = {
   resolvedTheme: 'light' | 'dark';
   update: (change: (s: Settings) => Settings) => void;
   syncError: boolean;
+  loaded: boolean; // the server copy was read (or could not be: offline)
 };
 
 const SettingsContext = createContext<SettingsState | null>(null);
@@ -26,6 +27,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings>(readCachedSettings);
   const [sysDark, setSysDark] = useState(systemDark);
   const [syncError, setSyncError] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const userId = me?.id;
 
@@ -41,13 +43,15 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.dataset.theme = resolvedTheme;
     root.dataset.accent = settings.ui.accent;
+    root.style.colorScheme = resolvedTheme;
+    for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) m.content = resolvedTheme === 'dark' ? '#12141C' : '#F6F1E7';
     if (i18n.language !== settings.ui.locale) void i18n.changeLanguage(settings.ui.locale);
   }, [resolvedTheme, settings.ui.accent, settings.ui.locale]);
 
   const push = useCallback((s: Settings) => {
     clearTimeout(timer.current);
+    kv.set(DIRTY, '1'); // at once: a reload before the request must not let the older server copy win
     timer.current = setTimeout(() => {
-      kv.set(DIRTY, '1');
       api('/settings', { method: 'PUT', body: { settings: s } })
         .then(() => { kv.remove(DIRTY); setSyncError(false); })
         .catch((e) => setSyncError(!(e instanceof ApiError && e.code === 'network')));
@@ -69,8 +73,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         } else {
           push(readCachedSettings());
         }
+        setLoaded(true);
       })
-      .catch(() => { /* offline: keep the local copy */ });
+      .catch(() => { if (!cancelled) setLoaded(true); /* offline: keep the local copy */ });
     return () => { cancelled = true; };
   }, [userId, push]);
 
@@ -90,7 +95,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     });
   }, [userId, push]);
 
-  return <SettingsContext.Provider value={{ settings, resolvedTheme, update, syncError }}>{children}</SettingsContext.Provider>;
+  return <SettingsContext.Provider value={{ settings, resolvedTheme, update, syncError, loaded }}>{children}</SettingsContext.Provider>;
 }
 
 export function useSettings() {

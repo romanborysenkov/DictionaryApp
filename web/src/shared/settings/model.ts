@@ -1,8 +1,10 @@
 // The shape of user settings and their defaults. The server stores the object as-is (user_settings.settings);
 // anything missing is filled from DEFAULTS, so adding a setting needs no migration.
 export type Locale = 'uk' | 'en';
+// light = «Зошит», dark = «Вечір» (see UI_KIT.md).
 export type ThemePreference = 'light' | 'dark' | 'system';
-export const ACCENTS = ['indigo', 'teal', 'green', 'amber', 'rose', 'violet'] as const;
+// 'theme' = the theme's own accent (navy ink in «Зошит», mint in «Вечір»).
+export const ACCENTS = ['theme', 'indigo', 'teal', 'green', 'amber', 'rose', 'violet'] as const;
 export type Accent = (typeof ACCENTS)[number];
 
 export type VoiceAccent = 'en-US' | 'en-GB';
@@ -15,7 +17,7 @@ export type GoalKind = (typeof GOAL_KINDS)[number];
 export const GOAL_LIMITS: Record<GoalKind, [number, number]> = { new: [1, 100], reviews: [5, 1000], minutes: [1, 240] };
 
 export type Settings = {
-  ui: { locale: Locale; theme: ThemePreference; accent: Accent };
+  ui: { locale: Locale; theme: ThemePreference; accent: Accent; themeChosen: boolean }; // themeChosen: the look was picked on first start
   study: {
     newPerDay: number;            // new entries a day
     sessionSize: number;          // cards in one session
@@ -38,7 +40,7 @@ export type Settings = {
 };
 
 export const DEFAULTS: Settings = {
-  ui: { locale: 'uk', theme: 'system', accent: 'indigo' },
+  ui: { locale: 'uk', theme: 'system', accent: 'theme', themeChosen: false },
   study: { newPerDay: 10, sessionSize: 20, mode: 'mix', directions: { en_uk: true, uk_en: true }, strictness: 'typos', autoplay: false },
   audio: { accent: 'en-GB', rate: 'normal' },
   goal: { kind: 'new', new: 10, reviews: 50, minutes: 15 },
@@ -93,7 +95,8 @@ export function sanitize(s: Settings): Settings {
     ui: {
       locale: ui.locale === 'en' ? 'en' : 'uk',
       theme: (['light', 'dark', 'system'] as const).includes(ui.theme) ? ui.theme : 'system',
-      accent: ACCENTS.includes(ui.accent) ? ui.accent : 'indigo',
+      accent: ACCENTS.includes(ui.accent) ? ui.accent : 'theme',
+      themeChosen: ui.themeChosen === true,
     },
   };
 }

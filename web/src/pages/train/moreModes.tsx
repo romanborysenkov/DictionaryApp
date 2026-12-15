@@ -134,12 +134,12 @@ export function Build({ item, settings, onAnswer }: ModeProps) {
         </section>
         <div className={`build-line${result ? ` ${result}` : ''}`} aria-label={t('train.your_answer')} lang="en">
           {placed.length === 0 && <span className="build-empty">{t('train.build_tap')}</span>}
-          {placed.map((b) => <button key={b} type="button" className="tile" onClick={() => unplace(b)} disabled={!!result}>{bank[b].w}</button>)}
+          {placed.map((b) => <button key={b} type="button" className="word-tile" onClick={() => unplace(b)} disabled={!!result}>{bank[b].w}</button>)}
         </div>
         {!result && (
           <div className="build-bank" lang="en">
             {bank.map((x, b) => (
-              <button key={b} type="button" className={`tile${placed.includes(b) ? ' used' : ''}`} disabled={placed.includes(b)} onClick={() => place(b)}>{x.w}</button>
+              <button key={b} type="button" className={`word-tile${placed.includes(b) ? ' used' : ''}`} disabled={placed.includes(b)} onClick={() => place(b)}>{x.w}</button>
             ))}
           </div>
         )}

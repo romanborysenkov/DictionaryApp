@@ -7,22 +7,30 @@
 .today { border-radius: 22px; }
 .today-top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
 .ring { width: 92px; height: 92px; flex-shrink: 0; }
-.ring-track { stroke: var(--accent-soft); }
+.ring-track { stroke: var(--surface-2); }
 .ring-fill { stroke: var(--accent); transition: stroke-dasharray .4s; }
-.ring-value { font: 750 22px var(--font-ui); fill: var(--ink); }
+.ring-value { font-family: var(--font-display); font-size: 24px; font-weight: var(--display-weight); fill: var(--ink); }
 .ring-sub { font: 400 12px var(--font-ui); fill: var(--muted); }
 .eyebrow { font-size: 13px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.today-title { font-size: 18px; font-weight: 700; margin-top: 2px; }
+.today-title { font-size: 18px; font-weight: 750; margin-top: 2px; }
 .today-sub { font-size: 14px; color: var(--ink-2); margin-top: 6px; line-height: 1.45; }
 .today .small { margin: 10px 0 0; }
 .recent { margin-top: 20px; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-.section-head h2 { margin: 0; font-size: 17px; }
+.section-head h2 { margin: 0; font-size: 21px; }
 .section-head a { font-size: 14px; font-weight: 600; text-decoration: none; }
 .home-bar-end { display: flex; align-items: center; gap: 4px; }
 .streak { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; padding: 8px 12px; border-radius: 12px;
-  background: var(--surface-2); color: var(--ink-2); font-size: 14px; font-weight: 600; text-decoration: none; }
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); font-size: 14px; font-weight: 600; text-decoration: none; }
 .streak svg { color: var(--muted); }
 .streak.on { background: var(--amber-soft); color: var(--amber); }
 .streak.on svg { color: var(--amber); }
 .streak .muted { font-weight: 500; }
+
+/* Word of the day. */
+.wotd .eyebrow { color: var(--amber); }
+.wotd-word { font-family: var(--font-word); font-size: 28px; font-weight: var(--display-weight); line-height: 1.2; margin: 8px 0 2px; overflow-wrap: anywhere; }
+.wotd-tr { color: var(--ink-2); font-size: 16px; }
+.wotd-ex { font-family: var(--font-word); font-style: italic; font-size: 16px; line-height: 1.5; margin: 12px 0 0; }
+.wotd-ex + .muted { margin: 2px 0 0; font-size: 14px; }
+.wotd-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }

@@ -13,6 +13,7 @@ import { EntryRow } from './EntryRow';
 import { Logo } from '../shared/ui/Logo';
 import { SyncBadge } from '../shared/ui/SyncBadge';
 import { QuickAdd } from './QuickAdd';
+import { WordOfDay } from './WordOfDay';
 import './home.css';
 
 // A ring for "how much of the goal": value / goal.
@@ -73,7 +74,9 @@ export function HomePage() {
             <Link to="/sets" className="btn"><LayersIcon size={18} />{t('home.browse_sets')}</Link>
           </div>
         </section>
-      ) : (
+      ) : null}
+      {entries.isSuccess && total === 0 && <WordOfDay />}
+      {entries.isSuccess && total === 0 ? null : (
         <div className="home-grid">
           <section className="card today">
             <div className="today-top">
@@ -94,6 +97,7 @@ export function HomePage() {
             <Link to="/train" className="btn primary wide big"><PlayIcon />{toDo > 0 ? t('home2.start_count', { count: toDo }) : t('home2.start')}</Link>
             {p && <p className="muted small center">{p.due > 0 ? t('home2.due_today', { count: p.due }) : t('home2.all_caught_up')}</p>}
           </section>
+          <WordOfDay />
           <QuickAdd className="desktop-only" />
         </div>
       )}

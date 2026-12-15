@@ -1,31 +1,56 @@
-/* Design tokens. Theme: data-theme="light|dark" on <html>. Accent: data-accent="indigo|teal|…". */
-:root {
-  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #F0EEE7; --line: #E2DFD6;
-  --ink: #1B1C22; --ink-2: #43464F; --muted: #6A6D77;
-  --green: #1E6E45; --green-soft: #DDEFE4; --red: #A8281F; --red-soft: #F6DEDB; --amber: #9A4B0B; --amber-soft: #FBE9D8;
-  --shadow: 0 1px 2px rgba(27, 28, 34, .05), 0 10px 30px rgba(27, 28, 34, .07);
+/* Design tokens. Two themes (UI_KIT.md):
+   light = «Зошит»: paper, navy ink, a yellow highlighter, outlined cards with a hard shadow, serif headings;
+   dark  = «Вечір»: night blue, mint and peach, quiet flat cards, serif only for English words.
+   Theme: data-theme="light|dark" on <html> (or on any element, e.g. a preview). Accent: data-accent="theme|teal|…". */
+:root, [data-theme="light"] {
+  --bg: #F6F1E7; --surface: #FFFDF8; --surface-2: #EFE8D8; --line: #E3DACA;
+  --ink: #1F2A44; --ink-2: #3D4660; --muted: #675F50;
+  --green: #1E6E45; --green-soft: #D9EEDD; --red: #A8281F; --red-soft: #F6DBD5; --amber: #8F4A0C; --amber-soft: #FBE6C8;
+  --mark: #FFD84D;                                 /* highlighter under key words */
+  --edge: #1F2A44;                                 /* outline of cards and big buttons */
+  --edge-w: 1.5px;
+  --pop: 4px 4px 0 #1F2A44; --pop-sm: 3px 3px 0 #1F2A44; /* hard paper shadow */
+  --shadow: none;
   --radius-field: 12px; --radius-card: 18px;
-  --font-ui: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Literata Variable', Georgia, 'Times New Roman', serif;   /* page titles, headings */
+  --font-word: 'Literata Variable', Georgia, 'Times New Roman', serif;      /* English words and examples */
+  --display-weight: 700;
   --nav-h: 64px; --side-w: 232px;
   color-scheme: light;
 
-  --accent: #3B3FB6; --accent-soft: #E7E7F8; --accent-ink: #2B2E93; --on-accent: #FFFFFF;
+  --accent: #1F2A44; --accent-soft: #FFE9A3; --accent-ink: #1F2A44; --on-accent: #F6F1E7;
+  --logo-bg: #1F2A44; --logo-ink: #F6F1E7;
 }
+
+[data-theme="dark"] {
+  --bg: #12141C; --surface: #1C1F2B; --surface-2: #262A38; --line: #2E3242;
+  --ink: #ECEAE4; --ink-2: #D3D1CA; --muted: #A3A6B4;
+  --green: #7CE0B5; --green-soft: #1A3A30; --red: #F29A8C; --red-soft: #3A2320; --amber: #FFB38A; --amber-soft: #3B2A22;
+  --mark: #FFB38A;
+  --edge: #2E3242;
+  --edge-w: 1px;
+  --pop: none; --pop-sm: none;
+  --shadow: none;
+  --radius-field: 14px; --radius-card: 22px;
+  --font-ui: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-word: 'Lora Variable', Georgia, 'Times New Roman', serif;
+  --display-weight: 600;
+  color-scheme: dark;
+
+  --accent: #7CE0B5; --accent-soft: #1A3A30; --accent-ink: #9BEAC6; --on-accent: #0F2A20;
+  --logo-bg: #7CE0B5; --logo-ink: #0F2A20;
+}
+
+/* Other accents, if chosen in the settings (the default 'theme' keeps the theme's own). */
+:root[data-accent="indigo"] { --accent: #3B3FB6; --accent-soft: #E3E3F6; --accent-ink: #2B2E93; }
 :root[data-accent="teal"]   { --accent: #0F766E; --accent-soft: #D9F1EE; --accent-ink: #0B5A54; }
 :root[data-accent="green"]  { --accent: #2F7D33; --accent-soft: #E0F0DF; --accent-ink: #225C25; }
 :root[data-accent="amber"]  { --accent: #B4580E; --accent-soft: #FBE9D8; --accent-ink: #8A420A; }
 :root[data-accent="rose"]   { --accent: #BE2D5F; --accent-soft: #FAE1EA; --accent-ink: #931F48; }
 :root[data-accent="violet"] { --accent: #7041C2; --accent-soft: #EEE5FB; --accent-ink: #55309A; }
-
-:root[data-theme="dark"] {
-  --bg: #1C1D23; --surface: #26272E; --surface-2: #30323A; --line: #3E404A;
-  --ink: #ECEAE4; --ink-2: #C9CAD0; --muted: #A2A4AD;
-  --green: #82D3A8; --green-soft: #26392E; --red: #F09A90; --red-soft: #45292A; --amber: #EBC06E; --amber-soft: #3F3423;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 8px 24px rgba(0, 0, 0, .18);
-  color-scheme: dark;
-
-  --accent: #A4A7F2; --accent-soft: #34365A; --accent-ink: #CBCDFA; --on-accent: #1B1C22;
-}
+:root[data-theme="dark"][data-accent="indigo"] { --accent: #A4A7F2; --accent-soft: #34365A; --accent-ink: #CBCDFA; }
 :root[data-theme="dark"][data-accent="teal"]   { --accent: #5FC9BE; --accent-soft: #203D3A; --accent-ink: #A6E6DF; }
 :root[data-theme="dark"][data-accent="green"]  { --accent: #86C98A; --accent-soft: #263A27; --accent-ink: #BFE3C1; }
 :root[data-theme="dark"][data-accent="amber"]  { --accent: #F0A867; --accent-soft: #42321F; --accent-ink: #F7CDA3; }
@@ -33,8 +58,9 @@
 :root[data-theme="dark"][data-accent="violet"] { --accent: #BFA0F2; --accent-soft: #382D4C; --accent-ink: #DCCBF8; }
 
 /* Swatches show each accent in the current theme. */
-[data-swatch="indigo"] { --sw: #3B3FB6; } [data-swatch="teal"] { --sw: #0F766E; } [data-swatch="green"] { --sw: #2F7D33; }
-[data-swatch="amber"] { --sw: #B4580E; } [data-swatch="rose"] { --sw: #BE2D5F; } [data-swatch="violet"] { --sw: #7041C2; }
-:root[data-theme="dark"] [data-swatch="indigo"] { --sw: #A4A7F2; } :root[data-theme="dark"] [data-swatch="teal"] { --sw: #5FC9BE; }
-:root[data-theme="dark"] [data-swatch="green"] { --sw: #86C98A; } :root[data-theme="dark"] [data-swatch="amber"] { --sw: #F0A867; }
-:root[data-theme="dark"] [data-swatch="rose"] { --sw: #EE8DAF; } :root[data-theme="dark"] [data-swatch="violet"] { --sw: #BFA0F2; }
+[data-swatch="theme"] { --sw: #1F2A44; } [data-swatch="indigo"] { --sw: #3B3FB6; } [data-swatch="teal"] { --sw: #0F766E; }
+[data-swatch="green"] { --sw: #2F7D33; } [data-swatch="amber"] { --sw: #B4580E; } [data-swatch="rose"] { --sw: #BE2D5F; } [data-swatch="violet"] { --sw: #7041C2; }
+:root[data-theme="dark"] [data-swatch="theme"] { --sw: #7CE0B5; } :root[data-theme="dark"] [data-swatch="indigo"] { --sw: #A4A7F2; }
+:root[data-theme="dark"] [data-swatch="teal"] { --sw: #5FC9BE; } :root[data-theme="dark"] [data-swatch="green"] { --sw: #86C98A; }
+:root[data-theme="dark"] [data-swatch="amber"] { --sw: #F0A867; } :root[data-theme="dark"] [data-swatch="rose"] { --sw: #EE8DAF; }
+:root[data-theme="dark"] [data-swatch="violet"] { --sw: #BFA0F2; }

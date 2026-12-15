@@ -1,14 +1,15 @@
 .shell { min-height: 100dvh; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 20px; }
 .logo {
-  display: inline-grid; place-items: center; grid-auto-flow: column; background: #3B3FB6; color: #fff; font-weight: 800; flex-shrink: 0;
+  display: inline-grid; place-items: center; grid-auto-flow: column; background: var(--logo-bg); color: var(--logo-ink); font-family: var(--font-display); font-weight: 800; flex-shrink: 0;
   line-height: 1;
 }
-.logo-dot { color: #F2B84B; }
+.logo-dot { color: #FFD84D; }
+[data-theme="dark"] .logo-dot { color: #0F2A20; }
 
 .sidebar {
   position: fixed; inset: 0 auto 0 0; width: var(--side-w); padding: 20px 14px; display: flex; flex-direction: column; gap: 22px;
-  background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto;
+  background: var(--bg); border-right: var(--edge-w) solid var(--edge); overflow-y: auto;
 }
 .sidebar .brand { padding: 0 8px; }
 .side-nav { display: flex; flex-direction: column; gap: 2px; }
@@ -17,7 +18,7 @@
   text-decoration: none; font-weight: 550;
 }
 .side-link:hover { background: var(--surface-2); color: var(--ink); }
-.side-link.active { background: var(--accent-soft); color: var(--accent-ink); }
+.side-link.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; }
 .content { margin-left: var(--side-w); }
 .tabbar { display: none; }
 
@@ -27,13 +28,14 @@
   .tabbar {
     display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0 0; z-index: 10;
     height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-    background: var(--surface); border-top: 1px solid var(--line);
+    background: var(--bg); border-top: var(--edge-w) solid var(--edge);
   }
   .tab {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none;
   }
-  .tab.active { color: var(--accent-ink); font-weight: 650; }
+  .tab.active { color: var(--accent-ink); font-weight: 750; }
+  .tab.active svg { color: var(--accent); }
 }
 .side-foot { margin-top: auto; padding: 0 4px; }
 .demo-banner { background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; font-weight: 600; border-radius: 12px; padding: 8px 12px; margin: 0 auto 12px; max-width: 960px; }

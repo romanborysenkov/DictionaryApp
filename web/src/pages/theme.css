@@ -1,0 +1,46 @@
+/* Theme picker (first start and settings). */
+.welcome { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; }
+.welcome-in { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center; }
+.welcome-in h1 { margin: 8px 0 0; font-size: 32px; }
+.welcome-in p { margin: 0 0 6px; }
+.welcome-in .theme-choices { width: 100%; }
+.welcome-in > .btn { margin-top: 8px; max-width: 360px; }
+
+.theme-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.theme-choice {
+  display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 20px; cursor: pointer; font: inherit; color: var(--ink);
+  background: var(--surface); border: 2px solid var(--line); text-align: left;
+}
+.theme-choice:hover { border-color: var(--muted); }
+.theme-choice.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.tc-text { display: flex; flex-direction: column; gap: 2px; padding: 0 4px 4px; }
+.tc-name { display: flex; align-items: center; gap: 6px; font-weight: 750; font-size: 16px; }
+.tc-name svg { color: var(--accent); }
+.tc-hint { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.theme-system {
+  grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 16px; cursor: pointer; font: inherit;
+  color: var(--ink); background: var(--surface); border: 2px solid var(--line); text-align: left;
+}
+.theme-system.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.theme-choices.compact { width: 100%; max-width: 480px; }
+.theme-choices.compact .theme-sample { height: 104px; }
+
+/* The sample draws with the theme's own tokens. */
+.theme-sample {
+  height: 136px; border-radius: 14px; padding: 12px; background: var(--bg); color: var(--ink); font-family: var(--font-ui);
+  display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+}
+.ts-card {
+  background: var(--surface); border: var(--edge-w) solid var(--edge); box-shadow: var(--pop-sm); border-radius: 12px; padding: 8px 10px; flex: 1; min-height: 0;
+}
+.ts-word { font-family: var(--font-word); font-weight: var(--display-weight); font-size: 20px; line-height: 1.1; }
+.ts-ipa { font-size: 11px; color: var(--muted); }
+.ts-tr { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.ts-row { display: flex; gap: 6px; align-items: center; }
+.ts-btn { display: inline-flex; align-items: center; gap: 4px; background: var(--accent); color: var(--on-accent); border: var(--edge-w) solid var(--edge); border-radius: 999px; padding: 2px 12px; font-size: 12px; font-weight: 700; }
+[data-theme="dark"] .ts-btn { border-color: var(--accent); }
+.ts-chip { height: 10px; flex: 1; border-radius: 999px; background: var(--surface-2); }
+.ts-chip.short { flex: .5; }
+.theme-choices.compact .ts-card { padding: 6px 8px; }
+.theme-choices.compact .ts-tr { display: none; }
+@media (max-width: 420px) { .theme-sample { height: 120px; } }

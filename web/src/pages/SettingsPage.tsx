@@ -1,3 +1,4 @@
+import { ThemeChoices } from './ThemePicker';
 import { useState, type FormEvent } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -28,12 +29,7 @@ function InterfaceSection() {
       </div>
       <div className="setting">
         <span className="setting-label">{t('settings.theme')}</span>
-        <Segmented label={t('settings.theme')} value={settings.ui.theme} onChange={(theme) => setUi({ theme })}
-          options={[
-            { value: 'light', label: t('settings.theme_light') },
-            { value: 'dark', label: t('settings.theme_dark') },
-            { value: 'system', label: t('settings.theme_system') },
-          ]} />
+        <ThemeChoices compact />
       </div>
       <div className="setting">
         <span className="setting-label">{t('settings.accent')}</span>

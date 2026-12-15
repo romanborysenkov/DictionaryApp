@@ -39,7 +39,7 @@ export function BarChart({ bars, goal, goalLabel, ticks, height = 180, ariaLabel
           {bars.map((b, i) => (
             <div key={b.key} className={`bar-col${hover === i ? ' hover' : ''}`} tabIndex={0} aria-label={`${b.label}: ${b.value}`}
               onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}>
-              {b.value > 0 && <div className={`bar${b.strong ? ' strong' : ''}`} style={{ height: pct(b.value) }} />}
+              {b.value > 0 && <div className={`chart-bar${b.strong ? ' strong' : ''}`} style={{ height: pct(b.value) }} />}
             </div>
           ))}
         </div>

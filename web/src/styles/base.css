@@ -5,8 +5,9 @@ body {
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
 }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
-h1 { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
-h2 { font-size: 19px; font-weight: 650; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); }
+h1 { font-size: 30px; letter-spacing: -.01em; }
+h2 { font-size: 20px; }
 h3 { font-size: 16px; font-weight: 650; margin-top: 1.25em; }
 p { margin: 0 0 .75em; }
 a { color: var(--accent-ink); }
@@ -24,19 +25,22 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 .page { max-width: 960px; margin: 0 auto; padding: 28px 24px 40px; }
 .page.narrow { max-width: 680px; }
 .page-title { margin-bottom: 20px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card { background: var(--surface); border: var(--edge-w) solid var(--edge); border-radius: var(--radius-card); padding: 20px; margin-bottom: 16px; box-shadow: var(--pop-sm); }
+.card.hero { box-shadow: var(--pop); }
 .card.hero { padding: 28px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .badge { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
-  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s;
+  border-radius: 999px; border: var(--edge-w) solid var(--edge); background: var(--surface); color: var(--ink);
+  font-weight: 700; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, transform .08s, box-shadow .08s;
 }
 .btn:hover:not(:disabled) { border-color: var(--accent); }
 .btn:disabled { opacity: .55; cursor: default; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary { background: var(--accent); border-color: var(--edge); color: var(--on-accent); box-shadow: var(--pop-sm); }
+[data-theme="dark"] .btn.primary { border-color: var(--accent); }
+.btn.primary:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
 .btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
 .btn.danger { color: var(--red); }
 .btn.danger:hover { border-color: var(--red); }
@@ -50,7 +54,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 .field small { font-weight: 400; }
 .field input {
   min-height: 46px; padding: 0 14px; border-radius: var(--radius-field); border: 1px solid var(--line);
-  background: var(--surface-2); font-size: 16px; font-weight: 400; color: var(--ink);
+  background: var(--surface); font-size: 16px; font-weight: 400; color: var(--ink);
 }
 .field input:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
 
@@ -59,7 +63,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 .setting-label { font-weight: 550; }
 .segmented { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
 .segmented button { border: 0; background: none; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 550; color: var(--ink-2); font-size: 14px; }
-.segmented button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.segmented button.on { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 var(--edge-w) var(--edge); font-weight: 700; }
 .swatches { display: flex; gap: 10px; }
 .swatch { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--sw); cursor: pointer; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px transparent; }
 .swatch.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--sw); }

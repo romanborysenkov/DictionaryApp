@@ -52,9 +52,6 @@
     "interface": "Interface",
     "language": "Interface language",
     "theme": "Theme",
-    "theme_light": "Light",
-    "theme_dark": "Dark",
-    "theme_system": "System",
     "accent": "Accent color",
     "accent_names": {
       "indigo": "Indigo",
@@ -62,7 +59,8 @@
       "green": "Green",
       "amber": "Amber",
       "rose": "Rose",
-      "violet": "Violet"
+      "violet": "Violet",
+      "theme": "Theme’s own"
     },
     "account": "Account",
     "display_name": "Name",
@@ -216,7 +214,11 @@
     "modes_soon": "Practice arrives in stage 2",
     "start_count": "Start practice · {{count}}",
     "due_today": "To review: {{count}}",
-    "all_caught_up": "Reviews done for today"
+    "all_caught_up": "Reviews done for today",
+    "wotd": "Word of the day",
+    "wotd_from": "from “{{set}}”",
+    "wotd_add": "Add",
+    "wotd_added": "In dictionary"
   },
   "settings2": {
     "audio": "Pronunciation",
@@ -498,5 +500,17 @@
     "to_train": "Start training",
     "more_sets": "Other sets",
     "everything_added": "Every entry of this set is already in your dictionary."
+  },
+  "theme": {
+    "light": "Notebook",
+    "dark": "Evening",
+    "system": "As the device",
+    "light_hint": "Light: paper, ink and a highlighter",
+    "dark_hint": "Dark and calm, for the evening",
+    "system_hint": "Notebook by day, Evening when the device is in dark mode",
+    "welcome_title": "How do you like it?",
+    "welcome_text": "Pick a look. You can change it any time in the settings.",
+    "continue": "Continue",
+    "accent_theme": "Theme’s own"
   }
 }

@@ -3,8 +3,8 @@
 .auth-lang button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); }
 .auth-lang button.on { color: var(--accent-ink); border-color: var(--accent); }
 .auth-card {
-  width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 32px 28px;
-  box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: stretch; text-align: center;
+  width: 100%; max-width: 400px; background: var(--surface); border: var(--edge-w) solid var(--edge); border-radius: 24px; padding: 32px 28px;
+  box-shadow: var(--pop); display: flex; flex-direction: column; align-items: stretch; text-align: center;
 }
 .auth-card > img { align-self: center; border-radius: 14px; margin-bottom: 12px; }
 .auth-card h1 { margin-bottom: 4px; }

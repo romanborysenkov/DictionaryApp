@@ -1,10 +1,10 @@
 .bar .spacer { flex: 1; }
 .word-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-.word-title { font-size: 34px; line-height: 1.15; margin: 8px 0 6px; overflow-wrap: anywhere; }
+.word-title { font-family: var(--font-word); font-size: 40px; line-height: 1.15; margin: 8px 0 6px; overflow-wrap: anywhere; }
 .word-speak { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 .transcription { color: var(--ink-2); font-size: 17px; margin-right: 4px; }
 .speak-btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line);
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: var(--edge-w) solid var(--edge);
   background: var(--surface); color: var(--accent-ink); font-weight: 650; font-size: 13px; cursor: pointer;
 }
 .speak-btn:hover { border-color: var(--accent); }
@@ -12,7 +12,7 @@
 .word-image { display: block; max-width: 100%; max-height: 260px; border-radius: var(--radius-card); margin-bottom: 14px; object-fit: cover; }
 .card-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 10px; }
 .example + .example { border-top: 1px solid var(--surface-2); padding-top: 10px; margin-top: 10px; }
-.ex-en { margin: 0; font-size: 16px; }
+.ex-en { margin: 0; font-family: var(--font-word); font-style: italic; font-size: 17px; }
 .ex-uk { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
 .progress-line { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; font-weight: 650; }
 .word .note-box { margin-bottom: 14px; }

@@ -19,11 +19,14 @@ import { BulkPage } from '../pages/dictionary/BulkPage';
 import { TrainPage } from '../pages/train/TrainPage';
 import { SessionPage } from '../pages/train/SessionPage';
 import { StatsPage } from '../pages/stats/StatsPage';
+import { WelcomeTheme } from '../pages/ThemePicker';
+import { useSettings } from './settings';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, networkMode: 'always' }, mutations: { networkMode: 'always' } } });
 
 function Gate() {
   const { me, loading } = useAuth();
+  const { settings, loaded } = useSettings();
   const { t } = useTranslation();
   if (loading) return <div className="splash">{t('common.loading')}</div>;
   if (!me) {
@@ -33,6 +36,8 @@ function Gate() {
       </Routes>
     );
   }
+  // First start: pick a look (after the stored settings arrived, so another device's choice counts).
+  if (!settings.ui.themeChosen) return loaded ? <WelcomeTheme /> : <div className="splash">{t('common.loading')}</div>;
   return (
     <Routes>
       <Route path="train/session" element={<SessionPage />} />
