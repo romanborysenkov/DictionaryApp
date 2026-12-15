@@ -17,7 +17,8 @@
     "cancel": "Cancel",
     "loading": "Loading…",
     "soon": "Soon",
-    "or": "or"
+    "or": "or",
+    "ok": "OK"
   },
   "errors": {
     "network": "The server is unreachable. Check your connection.",
@@ -366,5 +367,8 @@
     "picture_offline": "Pictures can be added when you are online",
     "install": "Install the app",
     "install_hint": "Opens as its own app and works without internet"
+  },
+  "demo": {
+    "banner": "Demo: no server, changes stay in this browser only"
   }
 }

@@ -1,5 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
+
+// The demo build runs inside an embedded page where the address bar is not ours: routes live in memory.
+const Router = import.meta.env.VITE_DEMO === '1' ? MemoryRouter : BrowserRouter;
 import { useTranslation } from 'react-i18next';
 import { AuthProvider, useAuth } from './auth';
 import { SettingsProvider } from './settings';
@@ -53,9 +56,9 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <SettingsProvider>
-          <BrowserRouter>
+          <Router>
             <Gate />
-          </BrowserRouter>
+          </Router>
         </SettingsProvider>
       </AuthProvider>
     </QueryClientProvider>

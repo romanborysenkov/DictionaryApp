@@ -36,6 +36,7 @@ export function AppShell() {
       </aside>
 
       <main className="content">
+        {import.meta.env.VITE_DEMO === '1' && <div className="demo-banner">{t('demo.banner')}</div>}
         <Outlet />
       </main>
 

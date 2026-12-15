@@ -20,6 +20,7 @@ function refreshSession(): Promise<boolean> {
 
 // A Blob is sent as raw bytes (file upload); anything else as JSON.
 async function send(path: string, method: string, body?: unknown): Promise<Response> {
+  if (import.meta.env.VITE_DEMO === '1') return (await import('../../demo/mockApi')).demoFetch(path, method, body);
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (method !== 'GET') headers['X-Dict-CSRF'] = '1';
   const raw = body instanceof Blob;

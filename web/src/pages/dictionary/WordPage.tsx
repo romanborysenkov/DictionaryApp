@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { fileUrl, useDeleteEntry, useEntry } from '../../shared/api/entries';
 import { useSettings } from '../../app/settings';
 import { useSyncState } from '../../shared/local/hooks';
+import { confirmDialog } from '../../shared/ui/confirm';
 import { canSpeak, speak } from '../../shared/speech';
 import { shortDate } from '../../shared/dates';
 import { LEARNED_STABILITY } from '../../shared/practice/fsrs';
@@ -33,8 +34,8 @@ export function WordPage() {
   }
   if (!e) return <div className="page narrow"><p className="muted">{t('common.loading')}</p></div>;
 
-  const remove = () => {
-    if (!window.confirm(t('word.delete_confirm', { text: e.text_en }))) return;
+  const remove = async () => {
+    if (!(await confirmDialog(t('word.delete_confirm', { text: e.text_en }), { ok: t('word.delete'), danger: true }))) return;
     del.mutate(e.id, { onSuccess: () => navigate('/dictionary', { replace: true }) });
   };
   const say = (accent: VoiceAccent) => speak(e.text_en, accent, settings.audio.rate);
@@ -46,7 +47,7 @@ export function WordPage() {
         <button type="button" className="icon-btn" aria-label={t('word.back')} onClick={back}><BackIcon /></button>
         <span className="spacer" />
         <Link to={`/dictionary/${e.id}/edit`} className="icon-btn" aria-label={t('word.edit')} title={t('word.edit')}><EditIcon /></Link>
-        <button type="button" className="icon-btn danger" aria-label={t('word.delete')} title={t('word.delete')} onClick={remove} disabled={del.isPending}><TrashIcon /></button>
+        <button type="button" className="icon-btn danger" aria-label={t('word.delete')} title={t('word.delete')} onClick={() => void remove()} disabled={del.isPending}><TrashIcon /></button>
       </div>
       {del.isError && <p className="error">{errorText(del.error, t, i18n.language)}</p>}
       {problem && <p className="problem-box" role="alert">{t('sync.problem', { message: problem })}</p>}

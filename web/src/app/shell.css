@@ -36,3 +36,4 @@
   .tab.active { color: var(--accent-ink); font-weight: 650; }
 }
 .side-foot { margin-top: auto; padding: 0 4px; }
+.demo-banner { background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; font-weight: 600; border-radius: 12px; padding: 8px 12px; margin: 0 auto 12px; max-width: 960px; }

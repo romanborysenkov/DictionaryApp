@@ -7,6 +7,7 @@ import type { Entry, EntryInput, Status, Progress, Direction } from '../api/type
 import type { CardMemory } from '../practice/fsrs';
 import { LEARNED_STABILITY } from '../practice/fsrs';
 import { deleteDb, getAll, getMeta, openDb, write, type Write } from './db';
+import { kv } from '../kv';
 
 export type LocalEntry = Omit<Entry, 'status' | 'progress'>;
 export type Card = CardMemory & { entry_id: string; direction: Direction; created_at: string };
@@ -137,13 +138,13 @@ const onVisible = () => { if (document.visibilityState === 'visible') void sync(
 
 // Answers queued by the previous version of the app (localStorage) move into the outbox.
 async function adoptOldOutbox() {
-  const raw = localStorage.getItem('dict.outbox');
+  const raw = kv.get('dict.outbox');
   if (!raw) return;
   try {
     const old = JSON.parse(raw) as ReviewOp[];
     await enqueue(old.map((r) => ({ id: crypto.randomUUID(), type: 'review' as const, review: r })), []);
   } catch { /* unreadable: drop it */ }
-  localStorage.removeItem('dict.outbox');
+  kv.remove('dict.outbox');
 }
 
 // ——— local changes ———

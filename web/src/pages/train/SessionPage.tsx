@@ -9,6 +9,7 @@ import { schedule, type Rating } from '../../shared/practice/fsrs';
 import { buildSession, plan, type SessionItem } from '../../shared/practice/session';
 import { canSpeak } from '../../shared/speech';
 import { CloseIcon } from '../../shared/ui/icons';
+import { confirmDialog } from '../../shared/ui/confirm';
 import { Choice, Flashcard, Listen, TypeAnswer } from './modes';
 import { DoneView, type Outcome } from './DoneView';
 import './train.css';
@@ -99,8 +100,8 @@ export function SessionPage() {
     setPos(pos + 1);
   };
 
-  const close = () => {
-    if (queue && pos > 0 && !finished && !window.confirm(t('train.close_confirm'))) return;
+  const close = async () => {
+    if (queue && pos > 0 && !finished && !(await confirmDialog(t('train.close_confirm'), { ok: t('train.close') }))) return;
     refresh();
     navigate('/train');
   };
@@ -142,7 +143,7 @@ export function SessionPage() {
   return (
     <div className="train">
       <header className="t-head">
-        <button type="button" className="icon-btn" aria-label={t('train.close')} onClick={close}><CloseIcon /></button>
+        <button type="button" className="icon-btn" aria-label={t('train.close')} onClick={() => void close()}><CloseIcon /></button>
         <div className="t-track" role="progressbar" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={pos} aria-label={t('train.progress', { done: pos, total: queue.length })}>
           <div style={{ width: `${(pos / queue.length) * 100}%` }} />
         </div>

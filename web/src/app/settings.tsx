@@ -6,6 +6,7 @@ const DIRTY = 'dict.settings.dirty'; // set while a change has not reached the s
 import { DEFAULTS, sanitize, withDefaults, type Settings } from '../shared/settings/model';
 import { readCachedSettings, writeCachedSettings } from '../shared/settings/storage';
 import { useAuth } from './auth';
+import { kv } from '../shared/kv';
 
 type SettingsState = {
   settings: Settings;
@@ -46,9 +47,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const push = useCallback((s: Settings) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      localStorage.setItem(DIRTY, '1');
+      kv.set(DIRTY, '1');
       api('/settings', { method: 'PUT', body: { settings: s } })
-        .then(() => { localStorage.removeItem(DIRTY); setSyncError(false); })
+        .then(() => { kv.remove(DIRTY); setSyncError(false); })
         .catch((e) => setSyncError(!(e instanceof ApiError && e.code === 'network')));
     }, 400);
   }, []);
@@ -59,7 +60,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     api<{ settings: unknown }>('/settings')
       .then(({ settings: stored }) => {
         if (cancelled) return;
-        if (localStorage.getItem(DIRTY)) {
+        if (kv.get(DIRTY)) {
           push(readCachedSettings()); // changed offline: ours is newer
         } else if (stored && typeof stored === 'object' && Object.keys(stored).length > 0) {
           const next = sanitize(withDefaults(DEFAULTS, stored));
@@ -75,7 +76,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   // Back online: send settings changed while offline.
   useEffect(() => {
-    const on = () => { if (userId && localStorage.getItem(DIRTY)) push(readCachedSettings()); };
+    const on = () => { if (userId && kv.get(DIRTY)) push(readCachedSettings()); };
     window.addEventListener('online', on);
     return () => window.removeEventListener('online', on);
   }, [userId, push]);
