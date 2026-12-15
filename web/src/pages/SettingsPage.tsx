@@ -7,22 +7,9 @@ import { ACCENTS, type Settings } from '../shared/settings/model';
 import { errorText } from '../shared/errorText';
 import { useAuth } from '../app/auth';
 import { useSettings } from '../app/settings';
-import { LogoutIcon } from '../shared/ui/icons';
-
-function Segmented<T extends string>({ value, options, onChange, label }: {
-  value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string;
-}) {
-  return (
-    <div className="segmented" role="radiogroup" aria-label={label}>
-      {options.map((o) => (
-        <button key={o.value} type="button" role="radio" aria-checked={value === o.value}
-          className={value === o.value ? 'on' : ''} onClick={() => onChange(o.value)}>
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
+import { LogoutIcon, SpeakerIcon } from '../shared/ui/icons';
+import { Segmented } from '../shared/ui/Segmented';
+import { canSpeak, speak } from '../shared/speech';
 
 function InterfaceSection() {
   const { t } = useTranslation();
@@ -56,6 +43,47 @@ function InterfaceSection() {
         </div>
       </div>
       {syncError && <p className="warn">{t('settings.sync_failed')}</p>}
+    </section>
+  );
+}
+
+function StudySection() {
+  const { t } = useTranslation();
+  const { settings, update } = useSettings();
+  return (
+    <section className="card">
+      <h2>{t('settings2.study')}</h2>
+      <label className="setting">
+        <span className="setting-label">{t('settings2.new_per_day')}</span>
+        <input className="num" type="number" min={1} max={100} value={settings.study.newPerDay}
+          onChange={(e) => update((s) => ({ ...s, study: { ...s.study, newPerDay: Number(e.target.value) || 1 } }))} />
+      </label>
+    </section>
+  );
+}
+
+function AudioSection() {
+  const { t } = useTranslation();
+  const { settings, update } = useSettings();
+  const setAudio = (patch: Partial<Settings['audio']>) => update((s) => ({ ...s, audio: { ...s.audio, ...patch } }));
+  return (
+    <section className="card">
+      <h2>{t('settings2.audio')}</h2>
+      <div className="setting">
+        <span className="setting-label">{t('settings2.voice_accent')}</span>
+        <Segmented label={t('settings2.voice_accent')} value={settings.audio.accent} onChange={(accent) => setAudio({ accent })}
+          options={[{ value: 'en-GB', label: t('settings2.accent_gb') }, { value: 'en-US', label: t('settings2.accent_us') }]} />
+      </div>
+      <div className="setting">
+        <span className="setting-label">{t('settings2.rate')}</span>
+        <Segmented label={t('settings2.rate')} value={settings.audio.rate} onChange={(rate) => setAudio({ rate })}
+          options={[{ value: 'normal', label: t('settings2.rate_normal') }, { value: 'slow', label: t('settings2.rate_slow') }]} />
+      </div>
+      {canSpeak() && (
+        <button type="button" className="btn" onClick={() => speak('The quick brown fox jumps over the lazy dog', settings.audio.accent, settings.audio.rate)}>
+          <SpeakerIcon size={18} />{t('settings2.test')}
+        </button>
+      )}
     </section>
   );
 }
@@ -124,6 +152,8 @@ export function SettingsPage() {
     <div className="page narrow">
       <h1 className="page-title">{t('nav.settings')}</h1>
       <InterfaceSection />
+      <StudySection />
+      <AudioSection />
       <AccountSection />
       <p className="muted small">{t('settings.more_soon')}</p>
     </div>

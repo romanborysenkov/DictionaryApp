@@ -1,0 +1,130 @@
+/* Shared components (see UI_KIT.md). Pages are assembled from these; a new component goes here and into the kit first. */
+
+/* Page header: big title + summary line, optional actions on the right. */
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.page-head h1 { margin: 0; }
+.page-head .summary { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.page-head .actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* A bar with back/close on the left (secondary screens). */
+.bar { display: flex; align-items: center; gap: 4px; margin: -8px -8px 8px; }
+.bar h1 { flex: 1; margin: 0; font-size: 18px; font-weight: 700; }
+
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 50%; display: inline-grid; place-items: center; flex-shrink: 0;
+  border: 0; background: none; color: var(--ink-2); cursor: pointer; text-decoration: none;
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+.icon-btn.outlined { border: 1px solid var(--line); background: var(--surface); }
+.icon-btn.danger:hover { color: var(--red); }
+
+/* Chips: filters (button, .on = selected) and removable values. */
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-2); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+}
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip .count { opacity: .7; font-weight: 500; }
+.value-chip {
+  display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px 0 12px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: 14px;
+}
+.value-chip button { width: 26px; height: 26px; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; border-radius: 50%; padding: 0; }
+.pill { padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: 14px; }
+.tag-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: 13px; text-decoration: none; }
+.kind-badge { font-size: 11px; font-weight: 650; color: var(--ink-2); background: var(--surface-2); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+.meta-badge { font-size: 11px; font-weight: 700; color: var(--ink-2); background: var(--line); border-radius: 6px; padding: 2px 7px; }
+
+/* Search field. */
+.search {
+  display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px; color: var(--muted);
+}
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search input { border: 0; outline: 0; background: none; font-size: 16px; flex: 1; min-width: 0; color: var(--ink); }
+
+/* Lists of rows inside a card. */
+.group-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 14px 4px 6px; }
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.row {
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px; text-decoration: none; color: inherit;
+  border-top: 1px solid var(--surface-2); min-height: 44px;
+}
+.row:first-child { border-top: 0; }
+a.row:hover { background: var(--surface-2); }
+.row .main { flex: 1; min-width: 0; }
+.row .title { font-weight: 650; display: flex; align-items: center; gap: 6px; }
+.row .sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .side { font-size: 12px; font-weight: 600; }
+
+/* Learning status: a dot and a word, one color each. */
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.st-new { color: var(--accent-ink); } .dot.st-new { background: var(--accent); }
+.st-learning { color: var(--amber); } .dot.st-learning { background: var(--amber); }
+.st-learned { color: var(--green); } .dot.st-learned { background: var(--green); }
+
+/* Floating add button (phone). */
+.fab {
+  position: fixed; right: 18px; bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom)); width: 58px; height: 58px; border-radius: 20px;
+  background: var(--accent); color: var(--on-accent); display: none; place-items: center; box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+  z-index: 5;
+}
+
+/* Forms. */
+.field select, .field textarea {
+  min-height: 46px; padding: 10px 14px; border-radius: var(--radius-field); border: 1px solid var(--line); background: var(--surface-2);
+  font-size: 16px; font-weight: 400; color: var(--ink); width: 100%; box-sizing: border-box;
+}
+.field textarea { resize: vertical; line-height: 1.5; }
+.field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field .hint { font-weight: 400; color: var(--muted); }
+.field.big input { font-size: 20px; font-weight: 650; min-height: 52px; }
+.chip-input {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 7px; border-radius: var(--radius-field); border: 1px solid var(--line); background: var(--surface-2);
+}
+.chip-input:focus-within { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
+.chip-input input { border: 0; background: none; outline: 0; font-size: 16px; flex: 1; min-width: 120px; height: 32px; padding: 0 6px; color: var(--ink); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.more-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 999px; border: 1px dashed var(--muted);
+  background: none; color: var(--ink-2); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.more-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.form-footer { display: flex; gap: 10px; margin-top: 8px; }
+.form-footer .btn { flex: 1; }
+
+/* Segmented control spans the width in forms. */
+.segmented.full { display: flex; }
+.segmented.full button { flex: 1; padding: 7px 6px; }
+
+/* Empty state. */
+.empty { text-align: center; padding: 40px 20px; color: var(--ink-2); }
+.empty h2 { margin-bottom: 6px; }
+
+/* Progress bars. */
+.bar-track { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--accent); }
+
+/* A notice line (note, hint). */
+.note-box { font-size: 14px; color: var(--ink-2); background: var(--amber-soft); border-radius: 12px; padding: 10px 12px; margin: 0; white-space: pre-line; }
+
+.mobile-only { display: none; }
+@media (max-width: 760px) {
+  .fab { display: grid; }
+  .mobile-only { display: flex; }
+  .desktop-only { display: none !important; }
+}
+
+/* A chip that holds a native <select> (tag filter). */
+.select-chip { position: relative; padding-right: 10px; }
+.select-chip select { border: 0; background: none; color: inherit; font: inherit; appearance: none; cursor: pointer; padding-right: 2px; max-width: 160px; }
+.select-chip select:focus { outline: none; }
+.select-chip:focus-within { box-shadow: 0 0 0 3px var(--accent-soft); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.row-actions.center-row { justify-content: center; }
+.dict .search { margin-bottom: 10px; }
+.dict { padding-bottom: 96px; }
+.btn.big { min-height: 52px; font-size: 17px; }
+.center { text-align: center; }

@@ -18,16 +18,20 @@ function refreshSession(): Promise<boolean> {
   return refreshing;
 }
 
+// A Blob is sent as raw bytes (file upload); anything else as JSON.
 async function send(path: string, method: string, body?: unknown): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (method !== 'GET') headers['X-Dict-CSRF'] = '1';
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const raw = body instanceof Blob;
+  if (body !== undefined) headers['Content-Type'] = raw ? (body.type || 'application/octet-stream') : 'application/json';
   try {
-    return await fetch(`/api/v1${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    return await fetch(`/api/v1${path}`, { method, headers, body: body === undefined ? undefined : raw ? body : JSON.stringify(body) });
   } catch {
     throw new ApiError(0, 'network', 'network');
   }
 }
+
+export const upload = <T>(path: string, file: Blob) => api<T>(path, { method: 'POST', body: file });
 
 export async function api<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
   const method = options.method ?? 'GET';

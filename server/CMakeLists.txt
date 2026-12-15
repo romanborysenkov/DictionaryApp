@@ -44,6 +44,8 @@ add_executable(dict_server
     src/auth/Jwt.cpp
     src/http/Api.cpp
     src/http/AuthRoutes.cpp
+    src/http/EntryRoutes.cpp
+    src/http/FileRoutes.cpp
     src/http/SettingsRoutes.cpp
     src/http/SystemRoutes.cpp
 )

@@ -2,7 +2,7 @@
 :root {
   --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #F0EEE7; --line: #E2DFD6;
   --ink: #1B1C22; --ink-2: #43464F; --muted: #6A6D77;
-  --green: #1E6E45; --green-soft: #DDEFE4; --red: #A8281F; --red-soft: #F6DEDB; --amber: #8A5A06; --amber-soft: #FBEBC8;
+  --green: #1E6E45; --green-soft: #DDEFE4; --red: #A8281F; --red-soft: #F6DEDB; --amber: #9A4B0B; --amber-soft: #FBE9D8;
   --shadow: 0 1px 2px rgba(27, 28, 34, .05), 0 10px 30px rgba(27, 28, 34, .07);
   --radius-field: 12px; --radius-card: 18px;
   --font-ui: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;

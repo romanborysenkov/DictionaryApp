@@ -1,0 +1,21 @@
+.home-bar { align-items: center; justify-content: space-between; margin: -8px -4px 10px; }
+.home-hello { margin-bottom: 16px; }
+.home-hello p { margin: 0; font-size: 14px; }
+.home-hello h1 { margin: 2px 0 0; }
+.home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.home-grid .card { margin: 0; }
+.today { border-radius: 22px; }
+.today-top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.ring { width: 92px; height: 92px; flex-shrink: 0; }
+.ring-track { stroke: var(--accent-soft); }
+.ring-fill { stroke: var(--accent); transition: stroke-dasharray .4s; }
+.ring-value { font: 750 22px var(--font-ui); fill: var(--ink); }
+.ring-sub { font: 400 12px var(--font-ui); fill: var(--muted); }
+.eyebrow { font-size: 13px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.today-title { font-size: 18px; font-weight: 700; margin-top: 2px; }
+.today-sub { font-size: 14px; color: var(--ink-2); margin-top: 6px; line-height: 1.45; }
+.today .small { margin: 10px 0 0; }
+.recent { margin-top: 20px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.section-head h2 { margin: 0; font-size: 17px; }
+.section-head a { font-size: 14px; font-weight: 600; text-decoration: none; }

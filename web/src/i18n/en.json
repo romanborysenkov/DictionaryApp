@@ -1,7 +1,24 @@
 {
-  "app": { "name": "Dictionary", "tagline": "English words, phrases and idioms — at your own pace" },
-  "nav": { "home": "Home", "dictionary": "Dictionary", "train": "Practice", "sets": "Sets", "stats": "Stats", "settings": "Settings" },
-  "common": { "save": "Save", "saved": "Saved", "cancel": "Cancel", "loading": "Loading…", "soon": "Soon", "or": "or" },
+  "app": {
+    "name": "Dictionary",
+    "tagline": "English words, phrases and idioms — at your own pace"
+  },
+  "nav": {
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "train": "Practice",
+    "sets": "Sets",
+    "stats": "Stats",
+    "settings": "Settings"
+  },
+  "common": {
+    "save": "Save",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "soon": "Soon",
+    "or": "or"
+  },
   "errors": {
     "network": "The server is unreachable. Check your connection.",
     "generic": "Something went wrong. Please try again."
@@ -44,7 +61,14 @@
     "theme_dark": "Dark",
     "theme_system": "System",
     "accent": "Accent color",
-    "accent_names": { "indigo": "Indigo", "teal": "Teal", "green": "Green", "amber": "Amber", "rose": "Rose", "violet": "Violet" },
+    "accent_names": {
+      "indigo": "Indigo",
+      "teal": "Teal",
+      "green": "Green",
+      "amber": "Amber",
+      "rose": "Rose",
+      "violet": "Violet"
+    },
     "account": "Account",
     "display_name": "Name",
     "signed_in_as": "Signed in as {{email}}",
@@ -58,5 +82,149 @@
     "logout": "Sign out",
     "more_soon": "Settings for practice, answer checking, goals, reminders and audio will appear together with those features.",
     "sync_failed": "Could not save to the server — saved on this device"
+  },
+  "kinds": {
+    "word": "Word",
+    "phrase": "Phrase",
+    "phrasal_verb": "Phrasal verb",
+    "idiom": "Idiom"
+  },
+  "kinds_short": {
+    "word": "word",
+    "phrase": "phrase",
+    "phrasal_verb": "phrasal verb",
+    "idiom": "idiom"
+  },
+  "kinds_plural": {
+    "all": "All",
+    "word": "Words",
+    "phrase": "Phrases",
+    "phrasal_verb": "Phrasal verbs",
+    "idiom": "Idioms"
+  },
+  "status": {
+    "new": "new",
+    "learning": "learning",
+    "learned": "learned"
+  },
+  "pos": {
+    "noun": "noun",
+    "verb": "verb",
+    "adjective": "adjective",
+    "adverb": "adverb",
+    "pronoun": "pronoun",
+    "preposition": "preposition",
+    "conjunction": "conjunction",
+    "interjection": "interjection",
+    "other": "other"
+  },
+  "dates": {
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "dict": {
+    "title": "Dictionary",
+    "summary": "{{count}} entries",
+    "search": "Search in English or Ukrainian",
+    "add": "Add a word",
+    "empty_title": "Your dictionary is empty",
+    "empty_text": "Add your first word, or several at once.",
+    "nothing_found": "Nothing found",
+    "nothing_found_text": "Try another word or reset the filters.",
+    "reset": "Reset filters",
+    "tag_filter": "Tag: {{tag}}",
+    "bulk": "Several at once",
+    "export": "Export CSV",
+    "all_tags": "All tags",
+    "filters": "Filters"
+  },
+  "word": {
+    "back": "Back",
+    "edit": "Edit",
+    "delete": "Delete",
+    "delete_confirm": "Delete “{{text}}” from the dictionary?",
+    "examples": "Examples",
+    "progress": "Progress",
+    "not_trained": "Not practiced yet",
+    "progress_soon": "Practice arrives in the next stage",
+    "added": "added {{date}}",
+    "listen": "Listen, {{accent}}",
+    "notes": "Note",
+    "picture": "Picture",
+    "not_found": "Entry not found"
+  },
+  "form": {
+    "new_title": "New word",
+    "edit_title": "Edit",
+    "type": "Entry type",
+    "english": "English",
+    "translations": "Translations",
+    "translations_hint": "all count as correct · Enter to add",
+    "translation_placeholder": "translation…",
+    "more_translation": "another translation…",
+    "remove": "Remove “{{text}}”",
+    "transcription": "Transcription",
+    "pos": "Part of speech",
+    "pos_none": "—",
+    "example": "Example",
+    "example_en": "Sentence in English",
+    "example_uk": "Its translation (optional)",
+    "add_example": "Another example",
+    "tags": "Tags",
+    "tags_hint": "comma-separated",
+    "picture": "Picture",
+    "picture_choose": "Choose a picture",
+    "picture_remove": "Remove picture",
+    "level": "Level",
+    "level_none": "No level",
+    "notes": "Note",
+    "save": "Save",
+    "save_more": "Save & add another",
+    "saved_more": "“{{text}}” saved — add the next one",
+    "close": "Close",
+    "need_translation": "Add at least one translation",
+    "uploading": "Uploading…"
+  },
+  "bulk": {
+    "title": "Several at once",
+    "quick": "Quick add",
+    "quick_hint": "One entry per line: “word — translation, another translation”",
+    "placeholder": "outcome — результат\ntake for granted — сприймати як належне",
+    "ready": "{{count}} ready to add",
+    "bad_lines": "Lines without a translation: {{lines}}",
+    "add": "Add {{count}}",
+    "done": "Added: {{created}}",
+    "skipped": "Already in the dictionary: {{list}}",
+    "csv": "CSV import and export",
+    "csv_hint": "Columns: text_en, translations (separated by “;”), kind, transcription, part_of_speech, level, tags, notes, example_en, example_uk. Without a header: two columns, word and translation.",
+    "csv_choose": "Choose a CSV file",
+    "csv_found": "{{count}} entries in the file",
+    "csv_errors": "Skipped rows without a word or translation: {{lines}}",
+    "export": "Download the dictionary as CSV"
+  },
+  "home2": {
+    "date_hello": "Hi, {{name}}!",
+    "added_today": "Added today",
+    "of_goal": "of {{goal}}",
+    "goal_left": "{{n}} more to the goal",
+    "goal_done": "New-word goal reached",
+    "in_dict": "{{count}} in the dictionary",
+    "this_week": "+{{count}} this week",
+    "start": "Start practice",
+    "recent": "Recently added",
+    "all": "All {{count}}",
+    "modes_soon": "Practice arrives in stage 2"
+  },
+  "settings2": {
+    "audio": "Pronunciation",
+    "voice_accent": "Accent",
+    "accent_us": "American",
+    "accent_gb": "British",
+    "rate": "Speed",
+    "rate_normal": "Normal",
+    "rate_slow": "Slower",
+    "test": "Listen",
+    "study": "Learning",
+    "new_per_day": "New words per day"
   }
 }

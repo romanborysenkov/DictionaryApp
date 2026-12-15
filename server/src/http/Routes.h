@@ -16,6 +16,8 @@ struct Services {
 
 void registerAuthRoutes(crow::SimpleApp& app, Services& s);     // /auth/*, /me
 void registerSettingsRoutes(crow::SimpleApp& app, Services& s); // /settings
+void registerEntryRoutes(crow::SimpleApp& app, Services& s);    // /entries
+void registerFileRoutes(crow::SimpleApp& app, Services& s);     // /files (pictures)
 void registerSystemRoutes(crow::SimpleApp& app, Services& s);   // /health, /meta, catch-all 404 (register last)
 
 } // namespace dict::http

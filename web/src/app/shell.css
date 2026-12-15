@@ -1,10 +1,14 @@
 .shell { min-height: 100dvh; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
-.brand img { border-radius: 9px; }
+.logo {
+  display: inline-grid; place-items: center; grid-auto-flow: column; background: #3B3FB6; color: #fff; font-weight: 800; flex-shrink: 0;
+  line-height: 1;
+}
+.logo-dot { color: #F2B84B; }
 
 .sidebar {
-  position: fixed; inset: 0 auto 0 0; width: var(--side-w); padding: 20px 14px; display: flex; flex-direction: column; gap: 24px;
-  background: var(--surface); border-right: 1px solid var(--line);
+  position: fixed; inset: 0 auto 0 0; width: var(--side-w); padding: 20px 14px; display: flex; flex-direction: column; gap: 22px;
+  background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto;
 }
 .sidebar .brand { padding: 0 8px; }
 .side-nav { display: flex; flex-direction: column; gap: 2px; }
@@ -14,21 +18,12 @@
 }
 .side-link:hover { background: var(--surface-2); color: var(--ink); }
 .side-link.active { background: var(--accent-soft); color: var(--accent-ink); }
-.side-settings { margin-top: auto; }
 .content { margin-left: var(--side-w); }
-
-.topbar, .tabbar { display: none; }
+.tabbar { display: none; }
 
 @media (max-width: 760px) {
   .sidebar { display: none; }
   .content { margin-left: 0; padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10;
-    padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
-  }
-  .icon-btn { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--ink-2); }
-  .icon-btn.active { color: var(--accent-ink); background: var(--accent-soft); }
   .tabbar {
     display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0 0; z-index: 10;
     height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
@@ -38,5 +33,5 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none;
   }
-  .tab.active { color: var(--accent-ink); }
+  .tab.active { color: var(--accent-ink); font-weight: 650; }
 }

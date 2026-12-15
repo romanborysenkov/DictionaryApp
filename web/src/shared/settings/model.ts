@@ -5,12 +5,19 @@ export type ThemePreference = 'light' | 'dark' | 'system';
 export const ACCENTS = ['indigo', 'teal', 'green', 'amber', 'rose', 'violet'] as const;
 export type Accent = (typeof ACCENTS)[number];
 
+export type VoiceAccent = 'en-US' | 'en-GB';
+export type SpeechRate = 'normal' | 'slow';
+
 export type Settings = {
   ui: { locale: Locale; theme: ThemePreference; accent: Accent };
+  study: { newPerDay: number };
+  audio: { accent: VoiceAccent; rate: SpeechRate };
 };
 
 export const DEFAULTS: Settings = {
   ui: { locale: 'uk', theme: 'system', accent: 'indigo' },
+  study: { newPerDay: 10 },
+  audio: { accent: 'en-GB', rate: 'normal' },
 };
 
 type Plain = Record<string, unknown>;
@@ -26,10 +33,15 @@ export function withDefaults<T>(defaults: T, stored: unknown): T {
   return out as T;
 }
 
+const clampInt = (v: number, min: number, max: number, fallback: number) =>
+  Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : fallback;
+
 export function sanitize(s: Settings): Settings {
   const ui = s.ui;
   return {
     ...s,
+    study: { ...s.study, newPerDay: clampInt(s.study.newPerDay, 1, 100, DEFAULTS.study.newPerDay) },
+    audio: { accent: s.audio.accent === 'en-US' ? 'en-US' : 'en-GB', rate: s.audio.rate === 'slow' ? 'slow' : 'normal' },
     ui: {
       locale: ui.locale === 'en' ? 'en' : 'uk',
       theme: (['light', 'dark', 'system'] as const).includes(ui.theme) ? ui.theme : 'system',

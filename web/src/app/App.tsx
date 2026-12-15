@@ -8,6 +8,10 @@ import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
 import { SettingsPage } from '../pages/SettingsPage';
+import { DictionaryPage } from '../pages/dictionary/DictionaryPage';
+import { WordPage } from '../pages/dictionary/WordPage';
+import { EntryFormPage } from '../pages/dictionary/EntryFormPage';
+import { BulkPage } from '../pages/dictionary/BulkPage';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } });
 
@@ -26,7 +30,11 @@ function Gate() {
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<HomePage />} />
-        <Route path="dictionary" element={<PlaceholderPage kind="dictionary" stage={1} />} />
+        <Route path="dictionary" element={<DictionaryPage />} />
+        <Route path="dictionary/new" element={<EntryFormPage key="new" />} />
+        <Route path="dictionary/bulk" element={<BulkPage />} />
+        <Route path="dictionary/:id" element={<WordPage />} />
+        <Route path="dictionary/:id/edit" element={<EntryFormPage key="edit" />} />
         <Route path="train" element={<PlaceholderPage kind="train" stage={2} />} />
         <Route path="sets" element={<PlaceholderPage kind="sets" stage={5} />} />
         <Route path="stats" element={<PlaceholderPage kind="stats" stage={4} />} />

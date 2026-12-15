@@ -48,6 +48,8 @@ int main(int argc, char** argv)
         app.loglevel(crow::LogLevel::Warning);
         http::registerAuthRoutes(app, services);
         http::registerSettingsRoutes(app, services);
+        http::registerEntryRoutes(app, services);
+        http::registerFileRoutes(app, services);
         http::registerSystemRoutes(app, services); // last: owns the catch-all 404
 
         log::info("http", "listening on " + config.bindAddress + ":" + std::to_string(config.httpPort));

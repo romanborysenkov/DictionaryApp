@@ -1,7 +1,24 @@
 {
-  "app": { "name": "Dictionary", "tagline": "Англійські слова, фрази та ідіоми — у твоєму темпі" },
-  "nav": { "home": "Головна", "dictionary": "Словник", "train": "Тренування", "sets": "Набори", "stats": "Статистика", "settings": "Налаштування" },
-  "common": { "save": "Зберегти", "saved": "Збережено", "cancel": "Скасувати", "loading": "Завантаження…", "soon": "Скоро", "or": "або" },
+  "app": {
+    "name": "Dictionary",
+    "tagline": "Англійські слова, фрази та ідіоми — у твоєму темпі"
+  },
+  "nav": {
+    "home": "Головна",
+    "dictionary": "Словник",
+    "train": "Тренування",
+    "sets": "Набори",
+    "stats": "Статистика",
+    "settings": "Налаштування"
+  },
+  "common": {
+    "save": "Зберегти",
+    "saved": "Збережено",
+    "cancel": "Скасувати",
+    "loading": "Завантаження…",
+    "soon": "Скоро",
+    "or": "або"
+  },
   "errors": {
     "network": "Сервер недоступний. Перевір зʼєднання.",
     "generic": "Щось пішло не так. Спробуй ще раз."
@@ -44,7 +61,14 @@
     "theme_dark": "Темна",
     "theme_system": "Як у системі",
     "accent": "Акцентний колір",
-    "accent_names": { "indigo": "Індиго", "teal": "Бірюза", "green": "Зелений", "amber": "Бурштин", "rose": "Рожевий", "violet": "Фіолетовий" },
+    "accent_names": {
+      "indigo": "Індиго",
+      "teal": "Бірюза",
+      "green": "Зелений",
+      "amber": "Бурштин",
+      "rose": "Рожевий",
+      "violet": "Фіолетовий"
+    },
     "account": "Акаунт",
     "display_name": "Імʼя",
     "signed_in_as": "Вхід як {{email}}",
@@ -58,5 +82,149 @@
     "logout": "Вийти",
     "more_soon": "Налаштування тренувань, перевірки відповідей, цілей, нагадувань і озвучення зʼявляться разом із цими функціями.",
     "sync_failed": "Не вдалося зберегти на сервері — збережено на цьому пристрої"
+  },
+  "kinds": {
+    "word": "Слово",
+    "phrase": "Фраза",
+    "phrasal_verb": "Фразове дієслово",
+    "idiom": "Ідіома"
+  },
+  "kinds_short": {
+    "word": "слово",
+    "phrase": "фраза",
+    "phrasal_verb": "фраз. дієслово",
+    "idiom": "ідіома"
+  },
+  "kinds_plural": {
+    "all": "Усі",
+    "word": "Слова",
+    "phrase": "Фрази",
+    "phrasal_verb": "Фраз. дієслова",
+    "idiom": "Ідіоми"
+  },
+  "status": {
+    "new": "нове",
+    "learning": "вчу",
+    "learned": "вивчено"
+  },
+  "pos": {
+    "noun": "іменник",
+    "verb": "дієслово",
+    "adjective": "прикметник",
+    "adverb": "прислівник",
+    "pronoun": "займенник",
+    "preposition": "прийменник",
+    "conjunction": "сполучник",
+    "interjection": "вигук",
+    "other": "інше"
+  },
+  "dates": {
+    "today": "Сьогодні",
+    "yesterday": "Вчора"
+  },
+  "dict": {
+    "title": "Словник",
+    "summary": "{{count}} записів",
+    "search": "Пошук англійською або українською",
+    "add": "Додати слово",
+    "empty_title": "Словник поки порожній",
+    "empty_text": "Додай перше слово або кілька одразу.",
+    "nothing_found": "Нічого не знайдено",
+    "nothing_found_text": "Спробуй інше слово або скинь фільтри.",
+    "reset": "Скинути фільтри",
+    "tag_filter": "Тег: {{tag}}",
+    "bulk": "Кілька одразу",
+    "export": "Експорт CSV",
+    "all_tags": "Усі теги",
+    "filters": "Фільтри"
+  },
+  "word": {
+    "back": "Назад",
+    "edit": "Редагувати",
+    "delete": "Видалити",
+    "delete_confirm": "Видалити «{{text}}» зі словника?",
+    "examples": "Приклади",
+    "progress": "Прогрес",
+    "not_trained": "Ще не тренувалося",
+    "progress_soon": "Тренування зʼявляться на наступному етапі",
+    "added": "додано {{date}}",
+    "listen": "Прослухати, {{accent}}",
+    "notes": "Примітка",
+    "picture": "Картинка",
+    "not_found": "Запис не знайдено"
+  },
+  "form": {
+    "new_title": "Нове слово",
+    "edit_title": "Редагувати",
+    "type": "Тип запису",
+    "english": "Англійською",
+    "translations": "Переклади",
+    "translations_hint": "усі вважаються правильними · Enter — додати",
+    "translation_placeholder": "переклад…",
+    "more_translation": "ще переклад…",
+    "remove": "Прибрати «{{text}}»",
+    "transcription": "Транскрипція",
+    "pos": "Частина мови",
+    "pos_none": "—",
+    "example": "Приклад",
+    "example_en": "Речення англійською",
+    "example_uk": "Переклад прикладу (необовʼязково)",
+    "add_example": "Ще приклад",
+    "tags": "Теги",
+    "tags_hint": "через кому",
+    "picture": "Картинка",
+    "picture_choose": "Вибрати картинку",
+    "picture_remove": "Прибрати картинку",
+    "level": "Рівень",
+    "level_none": "Без рівня",
+    "notes": "Примітка",
+    "save": "Зберегти",
+    "save_more": "Зберегти й ще",
+    "saved_more": "«{{text}}» збережено — додавай наступне",
+    "close": "Закрити",
+    "need_translation": "Додай хоча б один переклад",
+    "uploading": "Завантаження…"
+  },
+  "bulk": {
+    "title": "Кілька одразу",
+    "quick": "Швидко додати",
+    "quick_hint": "Кожен рядок — запис: «слово — переклад, ще переклад»",
+    "placeholder": "outcome — результат\ntake for granted — сприймати як належне",
+    "ready": "{{count}} готово до додавання",
+    "bad_lines": "Рядки без перекладу: {{lines}}",
+    "add": "Додати {{count}}",
+    "done": "Додано: {{created}}",
+    "skipped": "Уже були у словнику: {{list}}",
+    "csv": "Імпорт і експорт CSV",
+    "csv_hint": "Колонки: text_en, translations (через «;»), kind, transcription, part_of_speech, level, tags, notes, example_en, example_uk. Без заголовка — дві колонки: слово, переклад.",
+    "csv_choose": "Вибрати CSV-файл",
+    "csv_found": "У файлі {{count}} записів",
+    "csv_errors": "Пропущено рядки без слова або перекладу: {{lines}}",
+    "export": "Завантажити словник у CSV"
+  },
+  "home2": {
+    "date_hello": "Привіт, {{name}}!",
+    "added_today": "Додано сьогодні",
+    "of_goal": "з {{goal}}",
+    "goal_left": "Ще {{n}} до цілі",
+    "goal_done": "Ціль нових слів виконано",
+    "in_dict": "{{count}} у словнику",
+    "this_week": "+{{count}} за тиждень",
+    "start": "Почати тренування",
+    "recent": "Нещодавно додані",
+    "all": "Усі {{count}}",
+    "modes_soon": "Тренування — на етапі 2"
+  },
+  "settings2": {
+    "audio": "Озвучення",
+    "voice_accent": "Акцент",
+    "accent_us": "Американський",
+    "accent_gb": "Британський",
+    "rate": "Швидкість",
+    "rate_normal": "Звичайна",
+    "rate_slow": "Повільніше",
+    "test": "Прослухати",
+    "study": "Навчання",
+    "new_per_day": "Нових слів на день"
   }
 }
