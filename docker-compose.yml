@@ -1,0 +1,57 @@
+# Dictionary — local stack.
+#   docker compose up -d db            # only PostgreSQL (for running server/web locally)
+#   docker compose up --build          # everything: db + server + web  →  http://localhost:5190
+name: dictionary
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dict
+      POSTGRES_PASSWORD: ${DICT_DB_PASSWORD:-dict}
+      POSTGRES_DB: dict
+    ports:
+      - "5434:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dict -d dict"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  server:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+    environment:
+      DICT_ENV: ${DICT_ENV:-dev}
+      DICT_DB_URL: postgresql://dict:${DICT_DB_PASSWORD:-dict}@db:5432/dict
+      DICT_MIGRATIONS_DIR: /app/db/migrations
+      DICT_STORAGE_DIR: /data/storage
+      DICT_JWT_SECRET: ${DICT_JWT_SECRET:-}
+      DICT_PUBLIC_URL: ${DICT_PUBLIC_URL:-http://localhost:5190}
+      DICT_GOOGLE_CLIENT_ID: ${DICT_GOOGLE_CLIENT_ID:-}
+      DICT_ALLOW_SIGNUP: ${DICT_ALLOW_SIGNUP:-0}
+    ports:
+      - "8090:8090"
+    volumes:
+      - storage:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      dockerfile: ../docker/web.Dockerfile
+    environment:
+      DICT_API_TARGET: http://server:8090
+    ports:
+      - "5190:5190"
+    depends_on:
+      - server
+
+volumes:
+  db-data:
+  storage:

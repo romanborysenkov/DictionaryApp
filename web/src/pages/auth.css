@@ -1,0 +1,16 @@
+.auth-page { min-height: 100dvh; display: grid; place-items: center; padding: 56px 16px 24px; position: relative; }
+.auth-lang { position: absolute; top: 16px; right: 16px; display: flex; gap: 4px; }
+.auth-lang button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); }
+.auth-lang button.on { color: var(--accent-ink); border-color: var(--accent); }
+.auth-card {
+  width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 32px 28px;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: stretch; text-align: center;
+}
+.auth-card > img { align-self: center; border-radius: 14px; margin-bottom: 12px; }
+.auth-card h1 { margin-bottom: 4px; }
+.auth-card h2 { margin: 20px 0 12px; }
+.auth-card .form { text-align: left; }
+.auth-card .note { font-size: 14px; color: var(--accent-ink); background: var(--accent-soft); border-radius: 10px; padding: 8px 12px; }
+.google-btn { display: flex; justify-content: center; min-height: 44px; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 16px 0; }
+.divider::before, .divider::after { content: ''; flex: 1; border-top: 1px solid var(--line); }

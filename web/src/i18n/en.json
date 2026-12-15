@@ -1,0 +1,62 @@
+{
+  "app": { "name": "Dictionary", "tagline": "English words, phrases and idioms — at your own pace" },
+  "nav": { "home": "Home", "dictionary": "Dictionary", "train": "Practice", "sets": "Sets", "stats": "Stats", "settings": "Settings" },
+  "common": { "save": "Save", "saved": "Saved", "cancel": "Cancel", "loading": "Loading…", "soon": "Soon", "or": "or" },
+  "errors": {
+    "network": "The server is unreachable. Check your connection.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "auth": {
+    "login_title": "Sign in",
+    "register_title": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "password_hint": "At least 8 characters",
+    "name": "Name",
+    "login": "Sign in",
+    "register": "Sign up",
+    "to_register": "No account yet? Sign up",
+    "to_login": "Already have an account? Sign in",
+    "first_user": "You are the first one — this account will own the site.",
+    "google_failed": "Could not sign in with Google"
+  },
+  "home": {
+    "hello": "Hi, {{name}}!",
+    "today": "Today",
+    "start": "Start practice",
+    "empty_title": "Your dictionary is empty",
+    "empty_text": "Add your first words or pick a ready-made set to get going.",
+    "add_words": "Add words",
+    "browse_sets": "Browse sets"
+  },
+  "placeholder": {
+    "dictionary": "Your dictionary will live here: words, phrases and idioms with translations, examples, transcription and tags.",
+    "train": "Practice modes will live here: flashcards, typing, multiple choice, listening, matching, phrase building, fill the gap.",
+    "sets": "Ready-made sets will live here: by level A1–C1, by topic, phrasal verbs and idioms.",
+    "stats": "Stats will live here: streak, activity map, progress and the hardest words.",
+    "stage": "Stage {{n}} of the plan"
+  },
+  "settings": {
+    "interface": "Interface",
+    "language": "Interface language",
+    "theme": "Theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_system": "System",
+    "accent": "Accent color",
+    "accent_names": { "indigo": "Indigo", "teal": "Teal", "green": "Green", "amber": "Amber", "rose": "Rose", "violet": "Violet" },
+    "account": "Account",
+    "display_name": "Name",
+    "signed_in_as": "Signed in as {{email}}",
+    "google_linked": "Google connected: {{email}}",
+    "password_title": "Password",
+    "set_password": "Set a password",
+    "change_password": "Change password",
+    "current_password": "Current password",
+    "new_password": "New password",
+    "password_changed": "Password changed. Other devices were signed out.",
+    "logout": "Sign out",
+    "more_soon": "Settings for practice, answer checking, goals, reminders and audio will appear together with those features.",
+    "sync_failed": "Could not save to the server — saved on this device"
+  }
+}

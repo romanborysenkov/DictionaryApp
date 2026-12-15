@@ -1,0 +1,40 @@
+/* Design tokens. Theme: data-theme="light|dark" on <html>. Accent: data-accent="indigo|teal|…". */
+:root {
+  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #F0EEE7; --line: #E2DFD6;
+  --ink: #1B1C22; --ink-2: #43464F; --muted: #6A6D77;
+  --green: #1E6E45; --green-soft: #DDEFE4; --red: #A8281F; --red-soft: #F6DEDB; --amber: #8A5A06; --amber-soft: #FBEBC8;
+  --shadow: 0 1px 2px rgba(27, 28, 34, .05), 0 10px 30px rgba(27, 28, 34, .07);
+  --radius-field: 12px; --radius-card: 18px;
+  --font-ui: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nav-h: 64px; --side-w: 232px;
+  color-scheme: light;
+
+  --accent: #3B3FB6; --accent-soft: #E7E7F8; --accent-ink: #2B2E93; --on-accent: #FFFFFF;
+}
+:root[data-accent="teal"]   { --accent: #0F766E; --accent-soft: #D9F1EE; --accent-ink: #0B5A54; }
+:root[data-accent="green"]  { --accent: #2F7D33; --accent-soft: #E0F0DF; --accent-ink: #225C25; }
+:root[data-accent="amber"]  { --accent: #B4580E; --accent-soft: #FBE9D8; --accent-ink: #8A420A; }
+:root[data-accent="rose"]   { --accent: #BE2D5F; --accent-soft: #FAE1EA; --accent-ink: #931F48; }
+:root[data-accent="violet"] { --accent: #7041C2; --accent-soft: #EEE5FB; --accent-ink: #55309A; }
+
+:root[data-theme="dark"] {
+  --bg: #1C1D23; --surface: #26272E; --surface-2: #30323A; --line: #3E404A;
+  --ink: #ECEAE4; --ink-2: #C9CAD0; --muted: #A2A4AD;
+  --green: #82D3A8; --green-soft: #26392E; --red: #F09A90; --red-soft: #45292A; --amber: #EBC06E; --amber-soft: #3F3423;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 8px 24px rgba(0, 0, 0, .18);
+  color-scheme: dark;
+
+  --accent: #A4A7F2; --accent-soft: #34365A; --accent-ink: #CBCDFA; --on-accent: #1B1C22;
+}
+:root[data-theme="dark"][data-accent="teal"]   { --accent: #5FC9BE; --accent-soft: #203D3A; --accent-ink: #A6E6DF; }
+:root[data-theme="dark"][data-accent="green"]  { --accent: #86C98A; --accent-soft: #263A27; --accent-ink: #BFE3C1; }
+:root[data-theme="dark"][data-accent="amber"]  { --accent: #F0A867; --accent-soft: #42321F; --accent-ink: #F7CDA3; }
+:root[data-theme="dark"][data-accent="rose"]   { --accent: #EE8DAF; --accent-soft: #452A35; --accent-ink: #F6BFD2; }
+:root[data-theme="dark"][data-accent="violet"] { --accent: #BFA0F2; --accent-soft: #382D4C; --accent-ink: #DCCBF8; }
+
+/* Swatches show each accent in the current theme. */
+[data-swatch="indigo"] { --sw: #3B3FB6; } [data-swatch="teal"] { --sw: #0F766E; } [data-swatch="green"] { --sw: #2F7D33; }
+[data-swatch="amber"] { --sw: #B4580E; } [data-swatch="rose"] { --sw: #BE2D5F; } [data-swatch="violet"] { --sw: #7041C2; }
+:root[data-theme="dark"] [data-swatch="indigo"] { --sw: #A4A7F2; } :root[data-theme="dark"] [data-swatch="teal"] { --sw: #5FC9BE; }
+:root[data-theme="dark"] [data-swatch="green"] { --sw: #86C98A; } :root[data-theme="dark"] [data-swatch="amber"] { --sw: #F0A867; }
+:root[data-theme="dark"] [data-swatch="rose"] { --sw: #EE8DAF; } :root[data-theme="dark"] [data-swatch="violet"] { --sw: #BFA0F2; }
