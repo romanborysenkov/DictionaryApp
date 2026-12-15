@@ -1,14 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, upload } from './client';
-import type { BulkResult, Entry, EntryInput, EntryList, Kind } from './types';
+import type { BulkResult, Entry, EntryInput, EntryList, Kind, Status } from './types';
 
-export type EntryFilters = { q?: string; kind?: Kind | ''; tag?: string; limit?: number };
+export type EntryFilters = { q?: string; kind?: Kind | ''; tag?: string; status?: Status | ''; limit?: number };
 
 function query(f: EntryFilters) {
   const p = new URLSearchParams();
   if (f.q) p.set('q', f.q);
   if (f.kind) p.set('kind', f.kind);
   if (f.tag) p.set('tag', f.tag);
+  if (f.status) p.set('status', f.status);
   if (f.limit) p.set('limit', String(f.limit));
   const s = p.toString();
   return s ? `?${s}` : '';

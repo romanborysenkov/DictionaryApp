@@ -128,3 +128,4 @@ a.row:hover { background: var(--surface-2); }
 .dict { padding-bottom: 96px; }
 .btn.big { min-height: 52px; font-size: 17px; }
 .center { text-align: center; }
+.bar-fill.done { background: var(--green); }

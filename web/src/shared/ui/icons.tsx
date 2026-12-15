@@ -31,6 +31,10 @@ export const LevelIcon = svg(<><path d="M5 20v-5M12 20V10M19 20V4" /></>);
 export const ChevronIcon = svg(<><path d="m9 6 6 6-6 6" /></>);
 export const UploadIcon = svg(<><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></>);
 export const DownloadIcon = svg(<><path d="M12 4v12M7 11l5 5 5-5M4 20h16" /></>);
+export const CheckIcon = svg(<><path d="m5 12.5 4.5 4.5L19 7" /></>);
+export const CrossIcon = svg(<><path d="M7 7l10 10M17 7 7 17" /></>);
+export const SlowIcon = svg(<><circle cx="12" cy="13" r="8" /><path d="M12 13V9M10 2h4" /></>);
+export const HintIcon = svg(<><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></>);
 export const PlayIcon = ({ size = 20 }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg>
 );

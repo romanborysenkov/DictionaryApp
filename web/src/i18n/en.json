@@ -124,7 +124,6 @@
   },
   "dict": {
     "title": "Dictionary",
-    "summary": "{{count}} entries",
     "search": "Search in English or Ukrainian",
     "add": "Add a word",
     "empty_title": "Your dictionary is empty",
@@ -136,7 +135,10 @@
     "bulk": "Several at once",
     "export": "Export CSV",
     "all_tags": "All tags",
-    "filters": "Filters"
+    "filters": "Filters",
+    "summary_one": "{{count}} entry",
+    "summary_other": "{{count}} entries",
+    "all_statuses": "All statuses"
   },
   "word": {
     "back": "Back",
@@ -151,7 +153,10 @@
     "listen": "Listen, {{accent}}",
     "notes": "Note",
     "picture": "Picture",
-    "not_found": "Entry not found"
+    "not_found": "Entry not found",
+    "due": "review {{when}}",
+    "learned": "learned",
+    "progress_text": "remember ~{{days}}"
   },
   "form": {
     "new_title": "New word",
@@ -213,7 +218,10 @@
     "start": "Start practice",
     "recent": "Recently added",
     "all": "All {{count}}",
-    "modes_soon": "Practice arrives in stage 2"
+    "modes_soon": "Practice arrives in stage 2",
+    "start_count": "Start practice · {{count}}",
+    "due_today": "To review: {{count}}",
+    "all_caught_up": "Reviews done for today"
   },
   "settings2": {
     "audio": "Pronunciation",
@@ -225,6 +233,114 @@
     "rate_slow": "Slower",
     "test": "Listen",
     "study": "Learning",
-    "new_per_day": "New words per day"
+    "new_per_day": "New words per day",
+    "session_size": "Cards per session",
+    "directions": "Directions",
+    "strictness": "Answer checking",
+    "strict_exact": "Exact",
+    "strict_typos": "Typos",
+    "strict_lenient": "Lenient",
+    "strict_hint": "\"Typos\" accepts 1–2 slips in longer words as \"Hard\". \"Lenient\" also ignores \"to\", articles and text in brackets.",
+    "autoplay": "Say the word automatically"
+  },
+  "train": {
+    "title": "Practice",
+    "due": "to review",
+    "new": "new today",
+    "new_waiting": "{{count}} new waiting in the dictionary",
+    "nothing": "All caught up",
+    "nothing_text": "Next review: {{when}}. Add new words or review ahead.",
+    "empty": "Add some words first",
+    "empty_text": "Practice is built from the words in your dictionary.",
+    "mode": "Mode",
+    "directions": "Direction",
+    "modes": {
+      "mix": "Mix",
+      "flashcard": "Cards",
+      "type": "Type",
+      "choice": "Choice",
+      "listen": "Listening"
+    },
+    "modes_hint": {
+      "mix": "All modes mixed; new words come as a card first",
+      "flashcard": "Recall, then rate yourself",
+      "type": "Type the translation",
+      "choice": "Pick one of 4",
+      "listen": "Listen and type in English"
+    },
+    "dir": {
+      "en_uk": "EN → UA",
+      "uk_en": "UA → EN"
+    },
+    "start": "Start · {{count}}",
+    "ahead": "Review ahead",
+    "add_words": "Add words",
+    "close": "End practice",
+    "close_confirm": "End practice? Your answers are already saved.",
+    "progress": "{{done}} of {{total}}",
+    "show": "Show answer",
+    "how_easy": "How easy was it? Next time:",
+    "ratings": {
+      "1": "Again",
+      "2": "Hard",
+      "3": "Good",
+      "4": "Easy"
+    },
+    "rate_group": "Rate your answer",
+    "in": {
+      "min": "{{count}} min",
+      "hour": "{{count}} h",
+      "day_one": "{{count}} day",
+      "day_other": "{{count}} days",
+      "month": "{{count}} mo",
+      "year": "{{count}} y"
+    },
+    "ask_en": "In English?",
+    "ask_uk": "Translate",
+    "your_answer": "Your answer",
+    "check": "Check",
+    "next": "Next",
+    "dont_know": "I don't know",
+    "correct": "Correct!",
+    "typo": "Almost! Accepted with a typo",
+    "wrong": "Not quite",
+    "right_answer": "Correct: {{answer}}",
+    "also": "Also: {{list}}",
+    "override": "Count it",
+    "strictness_note": {
+      "exact": "Checking: exact, no typos",
+      "typos": "Checking: small typos allowed, \"to\" before a verb is optional",
+      "lenient": "Checking: lenient — ignores \"to\", articles and brackets"
+    },
+    "choose": "Pick the translation",
+    "choose_en": "Pick the English",
+    "choice_right": "Correct!",
+    "choice_wrong": "Not quite — the right answer is highlighted",
+    "listen_prompt": "Listen and type the word",
+    "listen_again": "Play again",
+    "slower": "Slower",
+    "hint": "Hint",
+    "letters_one": "{{count}} letter",
+    "letters_other": "{{count}} letters",
+    "no_speech": "This browser can't speak — listening mode is unavailable",
+    "new_badge": "new",
+    "done_title": "Done!",
+    "done_goal": "Today's new-word goal is reached",
+    "done_more_due": "{{count}} more waiting for review",
+    "stat_cards": "cards",
+    "stat_correct": "correct",
+    "stat_time": "practising",
+    "min": "{{count}} min",
+    "sec": "{{count}} s",
+    "learned_now": "+{{count}} learned",
+    "new_now": "+{{count}} new in progress",
+    "repeat_title": "Worth another look",
+    "mistakes_one": "{{count}} mistake",
+    "mistakes_other": "{{count}} mistakes",
+    "home": "Home",
+    "more": "{{count}} more cards",
+    "more_ahead": "Again",
+    "pending": "{{count}} answers haven't reached the server yet — they'll be sent when you're back online",
+    "keys": "Keys: space — show, 1–4 — rate"
   }
 }

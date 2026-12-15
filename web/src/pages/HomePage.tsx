@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../app/auth';
 import { useSettings } from '../app/settings';
 import { useEntries } from '../shared/api/entries';
+import { useCards } from '../shared/api/practice';
+import { plan } from '../shared/practice/session';
 import { startOfDay } from '../shared/dates';
 import { BookIcon, GearIcon, LayersIcon, PlayIcon, PlusIcon } from '../shared/ui/icons';
 import { EntryRow } from './EntryRow';
@@ -32,6 +34,9 @@ export function HomePage() {
   const { settings } = useSettings();
   const entries = useEntries({ limit: 5000 });
   const items = entries.data?.items ?? [];
+  const cards = useCards();
+  const p = cards.data ? plan({ entries: items, cards: cards.data, settings }) : null;
+  const toDo = p ? Math.min(settings.study.sessionSize, p.due + p.fresh) : 0;
   const total = entries.data?.counts.all ?? 0;
   const today = startOfDay().getTime();
   const weekAgo = today - 6 * 86_400_000;
@@ -73,8 +78,8 @@ export function HomePage() {
                 <div className="today-sub">{t('home2.in_dict', { count: total })}<br />{t('home2.this_week', { count: addedWeek })}</div>
               </div>
             </div>
-            <Link to="/train" className="btn primary wide big"><PlayIcon />{t('home2.start')}</Link>
-            <p className="muted small center">{t('home2.modes_soon')}</p>
+            <Link to="/train" className="btn primary wide big"><PlayIcon />{toDo > 0 ? t('home2.start_count', { count: toDo }) : t('home2.start')}</Link>
+            {p && <p className="muted small center">{p.due > 0 ? t('home2.due_today', { count: p.due }) : t('home2.all_caught_up')}</p>}
           </section>
           <QuickAdd className="desktop-only" />
         </div>

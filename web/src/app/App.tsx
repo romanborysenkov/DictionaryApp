@@ -12,6 +12,8 @@ import { DictionaryPage } from '../pages/dictionary/DictionaryPage';
 import { WordPage } from '../pages/dictionary/WordPage';
 import { EntryFormPage } from '../pages/dictionary/EntryFormPage';
 import { BulkPage } from '../pages/dictionary/BulkPage';
+import { TrainPage } from '../pages/train/TrainPage';
+import { SessionPage } from '../pages/train/SessionPage';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } });
 
@@ -28,6 +30,7 @@ function Gate() {
   }
   return (
     <Routes>
+      <Route path="train/session" element={<SessionPage />} />
       <Route element={<AppShell />}>
         <Route index element={<HomePage />} />
         <Route path="dictionary" element={<DictionaryPage />} />
@@ -35,7 +38,7 @@ function Gate() {
         <Route path="dictionary/bulk" element={<BulkPage />} />
         <Route path="dictionary/:id" element={<WordPage />} />
         <Route path="dictionary/:id/edit" element={<EntryFormPage key="edit" />} />
-        <Route path="train" element={<PlaceholderPage kind="train" stage={2} />} />
+        <Route path="train" element={<TrainPage />} />
         <Route path="sets" element={<PlaceholderPage kind="sets" stage={5} />} />
         <Route path="stats" element={<PlaceholderPage kind="stats" stage={4} />} />
         <Route path="settings" element={<SettingsPage />} />

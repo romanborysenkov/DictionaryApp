@@ -17,6 +17,10 @@ export const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'adverb', 'pronoun'
 export type Status = 'new' | 'learning' | 'learned';
 
 export type Example = { en: string; uk: string };
+export type Direction = 'en_uk' | 'uk_en';
+export const DIRECTIONS: Direction[] = ['en_uk', 'uk_en'];
+// Learning state of one direction of an entry (absent until first practised).
+export type Progress = { direction: Direction; state: 'learning' | 'review' | 'relearning'; stability: number; reps: number; lapses: number; due: string };
 
 export type Entry = {
   id: string;
@@ -31,17 +35,19 @@ export type Entry = {
   image_id: string | null;
   tags: string[];
   status: Status;
+  progress: Progress[];
   created_at: string;
   updated_at: string;
 };
 
 // What the client sends to create or replace an entry.
-export type EntryInput = Omit<Entry, 'status' | 'created_at' | 'updated_at' | 'id'> & { id?: string };
+export type EntryInput = Omit<Entry, 'status' | 'progress' | 'created_at' | 'updated_at' | 'id'> & { id?: string };
 
 export type EntryList = {
   items: Entry[];
   total: number;
   counts: Record<'all' | Kind, number>;
+  statuses: Record<Status, number>;
   tags: string[];
 };
 

@@ -15,7 +15,10 @@ const std::string kEntryJson =
     "'id', e.id, 'kind', e.kind, 'text_en', e.text_en, 'translations', e.translations, "
     "'transcription', e.transcription, 'part_of_speech', e.part_of_speech, 'examples', e.examples, "
     "'notes', e.notes, 'level', e.level, 'image_id', e.image_id, "
-    "'status', 'new', " // learning progress arrives with practice (stage 2)
+    "'status', entry_status(e.id), "
+    "'progress', COALESCE((SELECT json_agg(json_build_object('direction', c.direction, 'state', c.state, 'stability', c.stability, "
+    "  'reps', c.reps, 'lapses', c.lapses, 'due', to_char(c.due AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"')) ORDER BY c.direction) "
+    "  FROM cards c WHERE c.entry_id = e.id), '[]'::json), "
     "'tags', COALESCE((SELECT json_agg(t.name ORDER BY t.name) FROM entry_tags et JOIN tags t ON t.id = et.tag_id WHERE et.entry_id = e.id), '[]'::json), "
     "'created_at', to_char(e.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'), "
     "'updated_at', to_char(e.updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"'))";
@@ -181,13 +184,16 @@ void registerEntryRoutes(crow::SimpleApp& app, Services& s)
 {
     // List with search and filters. counts are over the whole dictionary (for the filter chips).
     //   ?q=   matches English text and translations   ?kind=word|phrase|phrasal_verb|idiom   ?tag=name
-    //   ?limit=1..5000 (default 500)  ?offset=
+    //   ?status=new|learning|learned   ?limit=1..5000 (default 500)  ?offset=
     CROW_ROUTE(app, "/api/v1/entries").methods(crow::HTTPMethod::GET)([&s](const crow::request& req) {
         return handle([&] {
             const auto p = auth::authenticate(req, s.config, s.pool);
             const auto q = queryParam(req, "q");
             const auto kind = queryParam(req, "kind");
             const auto tag = queryParam(req, "tag");
+            const auto status = queryParam(req, "status");
+            if (!status.empty() && status != "new" && status != "learning" && status != "learned")
+                throw HttpError(400, "bad_request", "Невідомий статус");
             if (!kind.empty() && !kKinds.count(kind))
                 throw HttpError(400, "bad_request", "Невідомий тип запису");
             long long limit = 500, offset = 0;
@@ -206,7 +212,8 @@ void registerEntryRoutes(crow::SimpleApp& app, Services& s)
                 "e.user_id = $1 AND e.deleted_at IS NULL "
                 "AND ($2 = '' OR e.text_en ILIKE $3 OR array_to_string(e.translations, ' ') ILIKE $3) "
                 "AND ($4 = '' OR e.kind = $4) "
-                "AND ($5 = '' OR EXISTS (SELECT 1 FROM entry_tags et JOIN tags t ON t.id = et.tag_id WHERE et.entry_id = e.id AND t.name = $5))";
+                "AND ($5 = '' OR EXISTS (SELECT 1 FROM entry_tags et JOIN tags t ON t.id = et.tag_id WHERE et.entry_id = e.id AND t.name = $5)) "
+                "AND ($8 = '' OR entry_status(e.id) = $8)";
             const auto row = tx.exec(
                                   "SELECT json_build_object("
                                   "'items', COALESCE((SELECT json_agg(x.j) FROM (SELECT " + kEntryJson + " AS j FROM entries e WHERE " + where +
@@ -216,10 +223,13 @@ void registerEntryRoutes(crow::SimpleApp& app, Services& s)
                                   "  'all', count(*), 'word', count(*) FILTER (WHERE kind = 'word'), 'phrase', count(*) FILTER (WHERE kind = 'phrase'), "
                                   "  'phrasal_verb', count(*) FILTER (WHERE kind = 'phrasal_verb'), 'idiom', count(*) FILTER (WHERE kind = 'idiom')) "
                                   "  FROM entries WHERE user_id = $1 AND deleted_at IS NULL), "
+                                  "'statuses', (SELECT json_build_object('new', count(*) FILTER (WHERE st = 'new'), "
+                                  "  'learning', count(*) FILTER (WHERE st = 'learning'), 'learned', count(*) FILTER (WHERE st = 'learned')) "
+                                  "  FROM (SELECT entry_status(id) AS st FROM entries WHERE user_id = $1 AND deleted_at IS NULL) x), "
                                   "'tags', COALESCE((SELECT json_agg(t.name ORDER BY t.name) FROM tags t WHERE t.user_id = $1 "
                                   "  AND EXISTS (SELECT 1 FROM entry_tags et JOIN entries x ON x.id = et.entry_id WHERE et.tag_id = t.id AND x.deleted_at IS NULL)), '[]'::json)"
                                   ")::text",
-                                  pqxx::params{p.userId, q, likePattern(q), kind, tag, limit, offset})
+                                  pqxx::params{p.userId, q, likePattern(q), kind, tag, limit, offset, status})
                                  .one_row();
             tx.commit();
             return rawJson(200, row[0].as<std::string>());

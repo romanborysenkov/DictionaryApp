@@ -7,16 +7,26 @@ export type Accent = (typeof ACCENTS)[number];
 
 export type VoiceAccent = 'en-US' | 'en-GB';
 export type SpeechRate = 'normal' | 'slow';
+export const MODES = ['mix', 'flashcard', 'type', 'choice', 'listen'] as const;
+export type PracticeMode = (typeof MODES)[number];
+export type Strictness = 'exact' | 'typos' | 'lenient';
 
 export type Settings = {
   ui: { locale: Locale; theme: ThemePreference; accent: Accent };
-  study: { newPerDay: number };
+  study: {
+    newPerDay: number;            // new entries a day
+    sessionSize: number;          // cards in one session
+    mode: PracticeMode;           // the last chosen mode
+    directions: { en_uk: boolean; uk_en: boolean };
+    strictness: Strictness;       // how typed answers are checked
+    autoplay: boolean;            // say the English word when it appears
+  };
   audio: { accent: VoiceAccent; rate: SpeechRate };
 };
 
 export const DEFAULTS: Settings = {
   ui: { locale: 'uk', theme: 'system', accent: 'indigo' },
-  study: { newPerDay: 10 },
+  study: { newPerDay: 10, sessionSize: 20, mode: 'mix', directions: { en_uk: true, uk_en: true }, strictness: 'typos', autoplay: false },
   audio: { accent: 'en-GB', rate: 'normal' },
 };
 
@@ -40,7 +50,15 @@ export function sanitize(s: Settings): Settings {
   const ui = s.ui;
   return {
     ...s,
-    study: { ...s.study, newPerDay: clampInt(s.study.newPerDay, 1, 100, DEFAULTS.study.newPerDay) },
+    study: {
+      ...s.study,
+      newPerDay: clampInt(s.study.newPerDay, 1, 100, DEFAULTS.study.newPerDay),
+      sessionSize: clampInt(s.study.sessionSize, 5, 200, DEFAULTS.study.sessionSize),
+      mode: MODES.includes(s.study.mode) ? s.study.mode : 'mix',
+      strictness: (['exact', 'typos', 'lenient'] as const).includes(s.study.strictness) ? s.study.strictness : 'typos',
+      // at least one direction stays on
+      directions: s.study.directions.en_uk || s.study.directions.uk_en ? s.study.directions : { en_uk: true, uk_en: true },
+    },
     audio: { accent: s.audio.accent === 'en-US' ? 'en-US' : 'en-GB', rate: s.audio.rate === 'slow' ? 'slow' : 'normal' },
     ui: {
       locale: ui.locale === 'en' ? 'en' : 'uk',

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useEntries } from '../../shared/api/entries';
-import { KINDS, type Entry, type Kind } from '../../shared/api/types';
+import { KINDS, type Entry, type Kind, type Status } from '../../shared/api/types';
 import { dayKey, dayLabel } from '../../shared/dates';
 import { CloseIcon, LayersIcon, PlusIcon, SearchIcon, TagIcon } from '../../shared/ui/icons';
 import { EntryRow } from '../EntryRow';
@@ -24,6 +24,7 @@ export function DictionaryPage() {
   const [params, setParams] = useSearchParams();
   const kind = (params.get('kind') ?? '') as Kind | '';
   const tag = params.get('tag') ?? '';
+  const status = (params.get('status') ?? '') as Status | '';
   const q = params.get('q') ?? '';
   const [text, setText] = useState(q);
 
@@ -43,10 +44,10 @@ export function DictionaryPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text]);
 
-  const list = useEntries({ q, kind, tag, limit: 5000 });
+  const list = useEntries({ q, kind, tag, status, limit: 5000 });
   const data = list.data;
   const groups = useMemo(() => byDay(data?.items ?? []), [data]);
-  const filtered = !!(q || kind || tag);
+  const filtered = !!(q || kind || tag || status);
   const total = data?.counts.all ?? 0;
 
   return (
@@ -79,6 +80,13 @@ export function DictionaryPage() {
               </button>
             );
           })}
+          <label className={`chip select-chip${status ? ' on' : ''}`}>
+            <span className={`dot st-${status || 'new'}`} aria-hidden="true" />
+            <select value={status} aria-label={t('dict.all_statuses')} onChange={(e) => set('status', e.target.value)}>
+              <option value="">{t('dict.all_statuses')}</option>
+              {(['new', 'learning', 'learned'] as const).map((st) => <option key={st} value={st}>{t(`status.${st}`)} · {data?.statuses[st] ?? 0}</option>)}
+            </select>
+          </label>
           {data && data.tags.length > 0 && (
             <label className={`chip select-chip${tag ? ' on' : ''}`}>
               <TagIcon size={16} />

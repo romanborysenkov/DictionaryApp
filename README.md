@@ -39,5 +39,6 @@ cd web && npm install && npm run dev         # → http://localhost:5190
 ```bash
 bash server/tests/api_smoke.sh      # вхід і акаунт; проти запущеного сервера з ПОРОЖНЬОЮ базою
 bash server/tests/entries_smoke.sh  # словник; теж на порожній базі
+bash server/tests/practice_smoke.sh # тренування (картки, відповіді, статуси); теж на порожній базі
 cd web && npm run build          # типи + збірка
 ```

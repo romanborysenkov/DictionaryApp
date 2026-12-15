@@ -4,6 +4,8 @@ import { fileUrl, useDeleteEntry, useEntry } from '../../shared/api/entries';
 import { useSettings } from '../../app/settings';
 import { canSpeak, speak } from '../../shared/speech';
 import { shortDate } from '../../shared/dates';
+import { LEARNED_STABILITY } from '../../shared/practice/fsrs';
+import { relative } from '../../shared/practice/format';
 import { errorText } from '../../shared/errorText';
 import type { VoiceAccent } from '../../shared/settings/model';
 import { BackIcon, EditIcon, SpeakerIcon, TrashIcon } from '../../shared/ui/icons';
@@ -79,14 +81,20 @@ export function WordPage() {
 
       <section className="card">
         <h2 className="card-label">{t('word.progress')}</h2>
-        {(['en_uk', 'uk_en'] as const).map((dir) => (
-          <div key={dir} className="progress-line">
-            <span>{dir === 'en_uk' ? 'EN → UK' : 'UK → EN'}</span>
-            <div className="bar-track"><div className="bar-fill" style={{ width: 0 }} /></div>
-            <span className="muted small">{t('word.not_trained')}</span>
-          </div>
-        ))}
-        <p className="muted small">{t('word.progress_soon')}</p>
+        {(['en_uk', 'uk_en'] as const).map((dir) => {
+          const pr = e.progress.find((x) => x.direction === dir);
+          const part = pr ? Math.min(1, pr.stability / LEARNED_STABILITY) : 0;
+          const learned = pr?.state === 'review' && pr.stability >= LEARNED_STABILITY;
+          return (
+            <div key={dir} className="progress-line">
+              <span>{dir === 'en_uk' ? 'EN → UA' : 'UA → EN'}</span>
+              <div className="bar-track"><div className={`bar-fill${learned ? ' done' : ''}`} style={{ width: `${Math.max(pr ? 4 : 0, part * 100)}%` }} /></div>
+              <span className={`muted small${learned ? ' st-learned' : ''}`}>
+                {!pr ? t('word.not_trained') : learned ? t('word.learned') : t('word.due', { when: relative(new Date(pr.due), i18n.language) })}
+              </span>
+            </div>
+          );
+        })}
       </section>
 
       {e.notes && <p className="note-box">{e.notes}</p>}

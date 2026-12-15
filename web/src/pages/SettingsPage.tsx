@@ -50,14 +50,42 @@ function InterfaceSection() {
 function StudySection() {
   const { t } = useTranslation();
   const { settings, update } = useSettings();
+  const setStudy = (patch: Partial<Settings['study']>) => update((s) => ({ ...s, study: { ...s.study, ...patch } }));
+  const dirs = settings.study.directions;
   return (
     <section className="card">
       <h2>{t('settings2.study')}</h2>
       <label className="setting">
         <span className="setting-label">{t('settings2.new_per_day')}</span>
         <input className="num" type="number" min={1} max={100} value={settings.study.newPerDay}
-          onChange={(e) => update((s) => ({ ...s, study: { ...s.study, newPerDay: Number(e.target.value) || 1 } }))} />
+          onChange={(e) => setStudy({ newPerDay: Number(e.target.value) || 1 })} />
       </label>
+      <label className="setting">
+        <span className="setting-label">{t('settings2.session_size')}</span>
+        <input className="num" type="number" min={5} max={200} step={5} value={settings.study.sessionSize}
+          onChange={(e) => setStudy({ sessionSize: Number(e.target.value) || 5 })} />
+      </label>
+      <div className="setting">
+        <span className="setting-label">{t('settings2.directions')}</span>
+        <div className="chips">
+          {(['en_uk', 'uk_en'] as const).map((d) => (
+            <button key={d} type="button" className={`chip${dirs[d] ? ' on' : ''}`} aria-pressed={dirs[d]}
+              onClick={() => { const next = { ...dirs, [d]: !dirs[d] }; if (next.en_uk || next.uk_en) setStudy({ directions: next }); }}>
+              {t(`train.dir.${d}`)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="setting">
+        <span className="setting-label">{t('settings2.strictness')}</span>
+        <Segmented label={t('settings2.strictness')} value={settings.study.strictness} onChange={(strictness) => setStudy({ strictness })}
+          options={[
+            { value: 'exact', label: t('settings2.strict_exact') },
+            { value: 'typos', label: t('settings2.strict_typos') },
+            { value: 'lenient', label: t('settings2.strict_lenient') },
+          ]} />
+        <p className="muted small setting-note">{t('settings2.strict_hint')}</p>
+      </div>
     </section>
   );
 }
@@ -79,6 +107,11 @@ function AudioSection() {
         <Segmented label={t('settings2.rate')} value={settings.audio.rate} onChange={(rate) => setAudio({ rate })}
           options={[{ value: 'normal', label: t('settings2.rate_normal') }, { value: 'slow', label: t('settings2.rate_slow') }]} />
       </div>
+      <label className="setting">
+        <span className="setting-label">{t('settings2.autoplay')}</span>
+        <input type="checkbox" className="switch" checked={settings.study.autoplay}
+          onChange={(e) => update((s) => ({ ...s, study: { ...s.study, autoplay: e.target.checked } }))} />
+      </label>
       {canSpeak() && (
         <button type="button" className="btn" onClick={() => speak('The quick brown fox jumps over the lazy dog', settings.audio.accent, settings.audio.rate)}>
           <SpeakerIcon size={18} />{t('settings2.test')}
