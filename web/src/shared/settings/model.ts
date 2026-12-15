@@ -7,7 +7,7 @@ export type Accent = (typeof ACCENTS)[number];
 
 export type VoiceAccent = 'en-US' | 'en-GB';
 export type SpeechRate = 'normal' | 'slow';
-export const MODES = ['mix', 'flashcard', 'type', 'choice', 'listen'] as const;
+export const MODES = ['mix', 'flashcard', 'type', 'choice', 'listen', 'pairs', 'build', 'cloze'] as const;
 export type PracticeMode = (typeof MODES)[number];
 export type Strictness = 'exact' | 'typos' | 'lenient';
 export const GOAL_KINDS = ['new', 'reviews', 'minutes'] as const;

@@ -52,7 +52,7 @@ Push працює лише з service worker, тобто в продакшн-з�
 ```bash
 bash server/tests/api_smoke.sh      # вхід і акаунт; проти запущеного сервера з ПОРОЖНЬОЮ базою
 bash server/tests/entries_smoke.sh  # словник; теж на порожній базі
-bash server/tests/practice_smoke.sh # тренування (картки, відповіді, статуси); теж на порожній базі
+bash server/tests/practice_smoke.sh # тренування (картки, відповіді, статуси, режими); теж на порожній базі
 bash server/tests/sync_smoke.sh     # синхронізація пристроїв; теж на порожній базі
 bash server/tests/push_smoke.sh     # нагадування: шифрування, VAPID, розклад; сервер з DICT_REMINDER_INTERVAL=2, порожня база
 cd web && npm run build          # типи + збірка

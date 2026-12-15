@@ -6,11 +6,12 @@ import { flushReviews, pendingReviews, saveReview, useCards, useRefreshPractice,
 import { useSettings } from '../../app/settings';
 import { MODES, type PracticeMode as ModeSetting } from '../../shared/settings/model';
 import { schedule, type Rating } from '../../shared/practice/fsrs';
-import { buildSession, plan, type SessionItem } from '../../shared/practice/session';
+import { buildSession, pairsGroup, plan, type SessionItem } from '../../shared/practice/session';
 import { canSpeak } from '../../shared/speech';
 import { CloseIcon } from '../../shared/ui/icons';
 import { confirmDialog } from '../../shared/ui/confirm';
 import { Choice, Flashcard, Listen, TypeAnswer } from './modes';
+import { Build, Cloze, Pairs } from './moreModes';
 import { DoneView, type Outcome } from './DoneView';
 import './train.css';
 
@@ -73,31 +74,37 @@ export function SessionPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
 
-  const answer = (item: SessionItem, rating: Rating) => {
+  // Answers for the items shown at `pos` (one, or a whole pairs board); the time on screen is split between them.
+  const answer = (given: [SessionItem, Rating][]) => {
     const now = new Date();
-    const before = cardMap.get(item.key);
-    const after = schedule(before, rating, now);
-    const card: Card = { ...after, entry_id: item.entry.id, direction: item.direction, created_at: before?.created_at ?? now.toISOString() };
-    local.current.set(item.key, card);
-    cardMap.set(item.key, card);
-    void saveReview({
-      id: crypto.randomUUID(), entry_id: item.entry.id, direction: item.direction, rating, mode: item.mode,
-      reviewed_at: now.toISOString(), duration_ms: Math.min(3_600_000, now.getTime() - shownAt.current), card: after,
-    }).then(() => setPending(pendingReviews()));
-
-    const o = outcomes.current.get(item.key) ?? { item, first: rating, mistakes: 0, card };
-    outcomes.current.set(item.key, { ...o, mistakes: o.mistakes + (rating === 1 ? 1 : 0), card });
-
+    const spent = Math.min(3_600_000, now.getTime() - shownAt.current) / given.length;
     let next = queue!;
-    const r = repeats.current.get(item.key) ?? 0;
-    if (rating === 1 && r < MAX_REPEATS) {
-      repeats.current.set(item.key, r + 1);
-      next = [...next];
-      next.splice(Math.min(next.length, pos + 1 + REPEAT_GAP), 0, { ...item, isNew: false, mode: item.mode === 'choice' ? 'type' : item.mode });
-      setQueue(next);
-    }
+    given.forEach(([item, rating], i) => {
+      const before = cardMap.get(item.key);
+      const after = schedule(before, rating, now);
+      const card: Card = { ...after, entry_id: item.entry.id, direction: item.direction, created_at: before?.created_at ?? now.toISOString() };
+      local.current.set(item.key, card);
+      cardMap.set(item.key, card);
+      void saveReview({
+        id: crypto.randomUUID(), entry_id: item.entry.id, direction: item.direction, rating, mode: item.mode,
+        reviewed_at: new Date(now.getTime() + i).toISOString(), duration_ms: Math.round(spent), card: after,
+      }).then(() => setPending(pendingReviews()));
+
+      const o = outcomes.current.get(item.key) ?? { item, first: rating, mistakes: 0, card };
+      outcomes.current.set(item.key, { ...o, mistakes: o.mistakes + (rating === 1 ? 1 : 0), card });
+
+      const r = repeats.current.get(item.key) ?? 0;
+      if (rating === 1 && r < MAX_REPEATS) {
+        repeats.current.set(item.key, r + 1);
+        // a forgotten card comes back in a mode that asks for the answer
+        const again = item.mode === 'choice' ? 'type' : item.mode === 'pairs' ? (entries!.length >= 4 ? 'choice' : 'flashcard') : item.mode;
+        next = [...next];
+        next.splice(Math.min(next.length, pos + given.length + REPEAT_GAP), 0, { ...item, isNew: false, mode: again });
+      }
+    });
+    if (next !== queue) setQueue(next);
     shownAt.current = Date.now();
-    setPos(pos + 1);
+    setPos(pos + given.length);
   };
 
   const close = async () => {
@@ -138,8 +145,11 @@ export function SessionPage() {
     );
   }
 
-  const item = queue[pos];
-  const props = { item, card: cardMap.get(item.key), entries, settings, onAnswer: (r: Rating) => answer(item, r) };
+  let item = queue[pos];
+  // A pairs board needs two entries at least; a lone one is asked another way.
+  const group = item.mode === 'pairs' ? pairsGroup(queue, pos) : [];
+  if (item.mode === 'pairs' && group.length < 2) item = { ...item, mode: entries.length >= 4 ? 'choice' : 'flashcard' };
+  const props = { item, card: cardMap.get(item.key), entries, settings, onAnswer: (r: Rating) => answer([[item, r]]) };
   return (
     <div className="train">
       <header className="t-head">
@@ -149,11 +159,14 @@ export function SessionPage() {
         </div>
         <span className="t-count">{pos}/{queue.length}</span>
       </header>
-      <div className="t-mode">{t(`train.modes.${item.mode}`)} · {t(`train.dir.${item.mode === 'listen' ? 'en_uk' : item.direction}`)}</div>
+      <div className="t-mode">{t(`train.modes.${item.mode}`)}{['flashcard', 'type', 'choice'].includes(item.mode) && ` · ${t(`train.dir.${item.direction}`)}`}</div>
       {item.mode === 'flashcard' && <Flashcard key={pos} {...props} />}
       {item.mode === 'type' && <TypeAnswer key={pos} {...props} />}
       {item.mode === 'choice' && <Choice key={pos} {...props} />}
       {item.mode === 'listen' && <Listen key={pos} {...props} />}
+      {item.mode === 'pairs' && <Pairs key={pos} items={group} settings={settings} onAnswer={(rs) => answer(group.map((g, i) => [g, rs[i]]))} />}
+      {item.mode === 'build' && <Build key={pos} {...props} />}
+      {item.mode === 'cloze' && <Cloze key={pos} {...props} />}
       {pending > 0 && <p className="warn small center t-pending">{t('train.pending', { count: pending })}</p>}
     </div>
   );

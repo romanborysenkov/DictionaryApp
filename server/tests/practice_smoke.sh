@@ -14,7 +14,7 @@ R1=bbbbbbbb-0000-4000-8000-000000000001
 R2=bbbbbbbb-0000-4000-8000-000000000002
 R3=bbbbbbbb-0000-4000-8000-000000000003
 review() { # id direction rating reviewed_at state stability due
-  echo '{"id":"'$1'","entry_id":"'$E'","direction":"'$2'","rating":'$3',"mode":"flashcard","reviewed_at":"'$4'","duration_ms":1500,"card":{"state":"'$5'","stability":'$6',"difficulty":5.1,"due":"'$7'","last_review":"'$4'","reps":1,"lapses":0}}'
+  echo '{"id":"'$1'","entry_id":"'$E'","direction":"'$2'","rating":'$3',"mode":"'${MODE:-flashcard}'","reviewed_at":"'$4'","duration_ms":1500,"card":{"state":"'$5'","stability":'$6',"difficulty":5.1,"due":"'$7'","last_review":"'$4'","reps":1,"lapses":0}}'
 }
 
 check "register"            201 "$(code -c jar "${H[@]}" -X POST $B/auth/register -d '{"email":"me@example.com","password":"password-123"}')"
@@ -42,6 +42,10 @@ check "status filter"       outcome "$(code -b jar "$B/entries?status=learned" >
 check "status counts"       "0 0 1" "$(field "' '.join(str(d['statuses'][k]) for k in ['new','learning','learned'])")"
 check "bad status"          400 "$(code -b jar "$B/entries?status=done")"
 check "unknown entry skip"  1 "$(code -b jar "${H[@]}" -X POST $B/reviews -d '{"items":[{"id":"dddddddd-0000-4000-8000-000000000001","entry_id":"eeeeeeee-0000-4000-8000-000000000001","direction":"en_uk","rating":3,"mode":"type","reviewed_at":"2026-02-12T10:00:00Z","card":{"state":"review","stability":2,"difficulty":5,"due":"2026-02-14T10:00:00Z","last_review":"2026-02-12T10:00:00Z","reps":1,"lapses":0}}]}' >/dev/null; field "d['skipped']")"
+for m in pairs build cloze; do
+  check "mode $m"           200 "$(MODE=$m code -b jar "${H[@]}" -X POST $B/reviews -d '{"items":['"$(MODE=$m review $(python3 -c 'import uuid;print(uuid.uuid4())') en_uk 3 2026-02-13T10:00:00.000Z review 31 2026-03-21T10:00:00.000Z)"']}')"
+done
+check "unknown mode"        400 "$(MODE=quiz code -b jar "${H[@]}" -X POST $B/reviews -d '{"items":['"$(MODE=quiz review bbbbbbbb-0000-4000-8000-000000000009 en_uk 3 2026-02-13T10:00:00.000Z review 31 2026-03-21T10:00:00.000Z)"']}')"
 check "delete entry"        204 "$(code -b jar "${H[@]}" -X DELETE $B/entries/$E)"
 check "cards hidden"        0 "$(code -b jar $B/cards >/dev/null; field "len(d['items'])")"
 

@@ -19,10 +19,10 @@ export type ModeProps = {
   onAnswer: (rating: Rating) => void;
 };
 
-const say = (text: string, s: Settings, slow = false) => speak(text, s.audio.accent, slow ? 'slow' : s.audio.rate);
+export const say = (text: string, s: Settings, slow = false) => speak(text, s.audio.accent, slow ? 'slow' : s.audio.rate);
 
 // Speak the English text once when the card appears, if the user wants that.
-function useAutoplay(text: string, when: boolean, s: Settings) {
+export function useAutoplay(text: string, when: boolean, s: Settings) {
   useEffect(() => {
     if (when && s.study.autoplay && canSpeak()) say(text, s);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -39,7 +39,7 @@ function SpeakButton({ text, s, big }: { text: string; s: Settings; big?: boolea
   );
 }
 
-function Badges({ e }: { e: Entry }) {
+export function Badges({ e }: { e: Entry }) {
   const { t } = useTranslation();
   const pos = e.part_of_speech ? t(`pos.${e.part_of_speech}`, { defaultValue: e.part_of_speech }) : '';
   const kind = e.kind !== 'word' ? t(`kinds.${e.kind}`) : '';
@@ -72,7 +72,7 @@ function Example({ e, highlight = true }: { e: Entry; highlight?: boolean }) {
 
 const RATING_CLASS = { 1: 'again', 2: 'hard', 3: 'good', 4: 'easy' } as const;
 
-function useKeys(handler: (e: KeyboardEvent) => void) {
+export function useKeys(handler: (e: KeyboardEvent) => void) {
   const ref = useRef(handler);
   ref.current = handler;
   useEffect(() => {
@@ -139,7 +139,7 @@ export function Flashcard({ item, card, settings, onAnswer }: ModeProps) {
 }
 
 // Shown after a typed answer is checked.
-function VerdictBox({ verdict, typed, accepted, children }: { verdict: Verdict; typed: string; accepted: string[]; children?: ReactNode }) {
+export function VerdictBox({ verdict, typed, accepted, children }: { verdict: Verdict; typed: string; accepted: string[]; children?: ReactNode }) {
   const { t } = useTranslation();
   const others = accepted.filter((a) => a !== verdict.matched);
   return (
@@ -159,7 +159,7 @@ function VerdictBox({ verdict, typed, accepted, children }: { verdict: Verdict; 
   );
 }
 
-function ratingFor(v: Verdict, hinted = false): Rating {
+export function ratingFor(v: Verdict, hinted = false): Rating {
   const r: Rating = v.result === 'correct' ? 3 : v.result === 'typo' ? 2 : 1;
   return hinted && r > 2 ? 2 : r;
 }

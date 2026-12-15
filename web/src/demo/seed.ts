@@ -81,7 +81,7 @@ export function seed(now = Date.now()): { entries: Entry[]; cards: Card[]; revie
           const at = now - ago * DAY - (8 + Math.floor(rand() * 10)) * 3_600_000 * (ago === 0 ? 0.05 : 1);
           reviews.push({
             id: `e0000000-0000-4000-8000-${String(++n).padStart(12, '0')}`, entry_id: id(i), direction: k === 0 ? 'en_uk' : 'uk_en',
-            rating, mode: (['flashcard', 'type', 'choice', 'listen'] as const)[Math.floor(rand() * 4)],
+            rating, mode: (['flashcard', 'type', 'choice', 'listen', 'pairs', 'build', 'cloze'] as const)[Math.floor(rand() * 7)],
             reviewed_at: new Date(at).toISOString(), duration_ms: 3000 + Math.floor(rand() * 12_000),
           });
         }

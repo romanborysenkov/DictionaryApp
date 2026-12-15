@@ -48,12 +48,6 @@
     "add_words": "Add words",
     "browse_sets": "Browse sets"
   },
-  "placeholder": {
-    "dictionary": "Your dictionary will live here: words, phrases and idioms with translations, examples, transcription and tags.",
-    "train": "Practice modes will live here: flashcards, typing, multiple choice, listening, matching, phrase building, fill the gap.",
-    "sets": "Ready-made sets will live here: by level A1–C1, by topic, phrasal verbs and idioms.",
-    "stage": "Stage {{n}} of the plan"
-  },
   "settings": {
     "interface": "Interface",
     "language": "Interface language",
@@ -260,14 +254,20 @@
       "flashcard": "Cards",
       "type": "Type",
       "choice": "Choice",
-      "listen": "Listening"
+      "listen": "Listening",
+      "pairs": "Pairs",
+      "build": "Build a phrase",
+      "cloze": "Fill the gap"
     },
     "modes_hint": {
-      "mix": "All modes mixed; new words come as a card first",
+      "mix": "All modes mixed (except pairs); new words first as a card",
       "flashcard": "Recall, then rate yourself",
       "type": "Type the translation",
       "choice": "Pick one of 4",
-      "listen": "Listen and type in English"
+      "listen": "Listen and type in English",
+      "pairs": "Match words with translations",
+      "build": "Put the words in the right order",
+      "cloze": "Type the missing word in an example"
     },
     "dir": {
       "en_uk": "EN → UA",
@@ -344,7 +344,19 @@
     "stat_cards_one": "card",
     "stat_cards_other": "cards",
     "more_one": "{{count}} more card",
-    "more_other": "{{count}} more cards"
+    "more_other": "{{count}} more cards",
+    "pairs_prompt": "Match each word with its translation: tap one, then the other",
+    "pairs_clean": "All pairs without a single mistake!",
+    "pairs_mistakes_one": "All pairs found · {{count}} mistake",
+    "pairs_mistakes_other": "All pairs found · {{count}} mistakes",
+    "build_sentence": "Build the sentence in English",
+    "build_phrase": "Build it in English",
+    "build_with": "with “{{text}}”",
+    "build_tap": "Tap the words below in order",
+    "hint_used": "With a hint — counts as “hard”",
+    "cloze_prompt": "Fill in the missing word",
+    "cloze_gap": "gap",
+    "cloze_meaning": "Meaning: {{text}}"
   },
   "sync": {
     "synced": "Synced",
@@ -469,5 +481,22 @@
       "Sat"
     ],
     "push_failed": "The browser could not subscribe to notifications. Try another browser: Chrome, Edge, Firefox or Safari (on iPhone, from the site on the Home Screen)."
+  },
+  "sets": {
+    "intro": "Topic sets with words, translations, transcription and examples. Open a set, tick what you need and add it to your dictionary.",
+    "in_dict": "{{have}} of {{total}} in dictionary",
+    "all_added": "All added",
+    "not_found": "There is no such set.",
+    "all": "Select all",
+    "none": "Clear all",
+    "tag": "Add the tag “{{tag}}”",
+    "have": "in dictionary",
+    "add_one": "Add {{count}} entry",
+    "add_other": "Add {{count}} entries",
+    "added_one": "Added {{count}} entry.",
+    "added_other": "Added {{count}} entries.",
+    "to_train": "Start training",
+    "more_sets": "Other sets",
+    "everything_added": "Every entry of this set is already in your dictionary."
   }
 }

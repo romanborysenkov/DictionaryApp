@@ -1,0 +1,25 @@
+/* Ready-made sets */
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+.set-card {
+  display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: var(--radius-card); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.set-card:hover { border-color: var(--accent); }
+.set-top { display: flex; gap: 6px; }
+.set-title { font-weight: 700; font-size: 17px; }
+.set-about { color: var(--ink-2); font-size: 14px; }
+.set-count { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.badge.full { background: color-mix(in srgb, var(--green) 18%, var(--surface)); color: var(--ink); }
+
+.set-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px; }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.check input, .set-list input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.set-list .row { cursor: pointer; gap: 12px; }
+.set-list .row.have { cursor: default; opacity: .6; }
+.set-list .title { flex-wrap: wrap; }
+.set-list .tr { font-weight: 400; color: var(--muted); font-size: 13px; }
+.set-list .sub { white-space: normal; }
+.set-done { margin-bottom: 12px; }
+.set-done p { margin: 0; }
+.set-done .row-actions { margin-top: 10px; }
+.set-page .form-footer { margin-top: 12px; }

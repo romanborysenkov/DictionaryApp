@@ -9,7 +9,8 @@ import { SettingsProvider } from './settings';
 import { AppShell } from './AppShell';
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
-import { PlaceholderPage } from '../pages/PlaceholderPage';
+import { SetsPage } from '../pages/sets/SetsPage';
+import { SetPage } from '../pages/sets/SetPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { DictionaryPage } from '../pages/dictionary/DictionaryPage';
 import { WordPage } from '../pages/dictionary/WordPage';
@@ -43,7 +44,8 @@ function Gate() {
         <Route path="dictionary/:id" element={<WordPage />} />
         <Route path="dictionary/:id/edit" element={<EntryFormPage key="edit" />} />
         <Route path="train" element={<TrainPage />} />
-        <Route path="sets" element={<PlaceholderPage kind="sets" stage={5} />} />
+        <Route path="sets" element={<SetsPage />} />
+        <Route path="sets/:id" element={<SetPage />} />
         <Route path="stats" element={<StatsPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -26,7 +26,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 .page-title { margin-bottom: 20px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
 .card.hero { padding: 28px; }
-.card.placeholder p { margin: 12px 0 0; color: var(--ink-2); max-width: 60ch; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .badge { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
 

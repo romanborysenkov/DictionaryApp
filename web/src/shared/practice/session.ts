@@ -2,6 +2,7 @@ import type { Card, PracticeMode } from '../api/practice';
 import type { Direction, Entry } from '../api/types';
 import type { PracticeMode as ModeSetting, Settings } from '../settings/model';
 import { startOfDay } from '../dates';
+import { buildOf, clozeOf } from './exercises';
 
 export type SessionItem = { key: string; entry: Entry; direction: Direction; mode: PracticeMode; isNew: boolean };
 
@@ -66,14 +67,37 @@ export function plan(ctx: Ctx): Plan {
   return { due: a.due.length, fresh: Math.min(a.quota, a.newEntries.length), waitingNew: a.newEntries.length, nextDue: a.nextDue ? new Date(a.nextDue) : null };
 }
 
-/** The mode for one card. */
-function pickMode(setting: ModeSetting, direction: Direction, isNew: boolean, entries: number, speech: boolean): PracticeMode {
-  if (setting !== 'mix') return setting === 'listen' && direction !== 'en_uk' ? 'type' : setting === 'choice' && entries < 4 ? 'flashcard' : setting;
+/** The mode for one card. A mode the entry has no material for falls back to typing the answer. */
+function pickMode(setting: ModeSetting, x: { entry: Entry; direction: Direction; isNew: boolean }, entries: number, speech: boolean): PracticeMode {
+  const { entry, direction, isNew } = x;
+  switch (setting) {
+    case 'listen': return direction === 'en_uk' ? 'listen' : 'type';
+    case 'choice': return entries < 4 ? 'flashcard' : 'choice';
+    case 'pairs': return entries < 2 ? 'flashcard' : 'pairs';
+    case 'cloze': return clozeOf(entry) ? 'cloze' : 'type';
+    case 'build': return buildOf(entry) ? 'build' : 'type';
+    case 'flashcard': case 'type': return setting;
+  }
   if (isNew) return 'flashcard'; // first meeting: see it whole
   const options: PracticeMode[] = ['flashcard', 'type', 'type'];
   if (entries >= 4) options.push('choice', 'choice');
   if (speech && direction === 'en_uk') options.push('listen');
+  if (clozeOf(entry)) options.push('cloze', 'cloze');
+  if (buildOf(entry)) options.push('build');
   return options[Math.floor(Math.random() * options.length)];
+}
+
+/** The pairs items from `pos` on that are shown on one board: up to 5 in a row, one per entry. */
+export function pairsGroup(queue: SessionItem[], pos: number, max = 5): SessionItem[] {
+  const group: SessionItem[] = [];
+  const seen = new Set<string>();
+  for (let i = pos; i < queue.length && group.length < max; i++) {
+    const it = queue[i];
+    if (it.mode !== 'pairs' || seen.has(it.entry.id)) break;
+    seen.add(it.entry.id);
+    group.push(it);
+  }
+  return group;
 }
 
 /**
@@ -107,7 +131,7 @@ export function buildSession(ctx: Ctx & { mode: ModeSetting; speech: boolean; ah
       .slice(0, size);
     base = shuffle(base);
   }
-  return base.map((x) => ({ key: cardKey(x.entry.id, x.direction), ...x, mode: pickMode(ctx.mode, x.direction, x.isNew, n, ctx.speech) }));
+  return base.map((x) => ({ key: cardKey(x.entry.id, x.direction), ...x, mode: pickMode(ctx.mode, x, n, ctx.speech) }));
 }
 
 /** Wrong answers for a multiple-choice question: other entries, preferring the same kind. */

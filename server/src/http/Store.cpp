@@ -212,7 +212,8 @@ Review parseReview(const crow::json::rvalue& b)
     if (r.direction != "en_uk" && r.direction != "uk_en")
         throw HttpError(400, "invalid_field", "Невідомий напрямок");
     r.mode = reqString(b, "mode", 20);
-    if (r.mode != "flashcard" && r.mode != "type" && r.mode != "choice" && r.mode != "listen")
+    static const std::set<std::string> kModes{"flashcard", "type", "choice", "listen", "pairs", "build", "cloze"};
+    if (!kModes.contains(r.mode))
         throw HttpError(400, "invalid_field", "Невідомий режим");
     r.rating = static_cast<int>(optInt(b, "rating", 0, 1, 4));
     if (r.rating == 0)

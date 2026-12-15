@@ -13,7 +13,7 @@ export type LocalEntry = Omit<Entry, 'status' | 'progress'>;
 export type Card = CardMemory & { entry_id: string; direction: Direction; created_at: string };
 type StoredCard = Card & { key: string };
 export type ReviewOp = {
-  id: string; entry_id: string; direction: Direction; rating: 1 | 2 | 3 | 4; mode: 'flashcard' | 'type' | 'choice' | 'listen';
+  id: string; entry_id: string; direction: Direction; rating: 1 | 2 | 3 | 4; mode: 'flashcard' | 'type' | 'choice' | 'listen' | 'pairs' | 'build' | 'cloze';
   reviewed_at: string; duration_ms: number; card: CardMemory;
 };
 /** One answer as kept for statistics (the card state is not needed there). */
