@@ -15,7 +15,7 @@ import { BulkPage } from '../pages/dictionary/BulkPage';
 import { TrainPage } from '../pages/train/TrainPage';
 import { SessionPage } from '../pages/train/SessionPage';
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } });
+const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, networkMode: 'always' }, mutations: { networkMode: 'always' } } });
 
 function Gate() {
   const { me, loading } = useAuth();

@@ -21,7 +21,8 @@
   },
   "errors": {
     "network": "The server is unreachable. Check your connection.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "duplicate": "This entry is already in the dictionary"
   },
   "auth": {
     "login_title": "Sign in",
@@ -327,7 +328,6 @@
     "done_title": "Done!",
     "done_goal": "Today's new-word goal is reached",
     "done_more_due": "{{count}} more waiting for review",
-    "stat_cards": "cards",
     "stat_correct": "correct",
     "stat_time": "practising",
     "min": "{{count}} min",
@@ -338,9 +338,33 @@
     "mistakes_one": "{{count}} mistake",
     "mistakes_other": "{{count}} mistakes",
     "home": "Home",
-    "more": "{{count}} more cards",
     "more_ahead": "Again",
     "pending": "{{count}} answers haven't reached the server yet — they'll be sent when you're back online",
-    "keys": "Keys: space — show, 1–4 — rate"
+    "keys": "Keys: space — show, 1–4 — rate",
+    "stat_cards_one": "card",
+    "stat_cards_other": "cards",
+    "more_one": "{{count}} more card",
+    "more_other": "{{count}} more cards"
+  },
+  "sync": {
+    "synced": "Synced",
+    "syncing": "Syncing…",
+    "offline": "Offline",
+    "offline_pending_one": "Offline · {{count}} change waiting",
+    "offline_pending_other": "Offline · {{count}} changes waiting",
+    "pending_one": "{{count}} change waiting",
+    "pending_other": "{{count}} changes waiting",
+    "error": "Sync failed",
+    "retry": "Sync now",
+    "problems_one": "{{count}} entry wasn't accepted by the server",
+    "problems_other": "{{count}} entries weren't accepted by the server",
+    "problem": "The server didn't accept this entry: {{message}}. Fix it and save again, or delete it.",
+    "problem_short": "not synced",
+    "last": "Updated {{when}}",
+    "logout_confirm_one": "{{count}} change hasn't reached the server and will be lost. Sign out anyway?",
+    "logout_confirm_other": "{{count}} changes haven't reached the server and will be lost. Sign out anyway?",
+    "picture_offline": "Pictures can be added when you are online",
+    "install": "Install the app",
+    "install_hint": "Opens as its own app and works without internet"
   }
 }

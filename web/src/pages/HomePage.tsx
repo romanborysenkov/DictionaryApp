@@ -9,6 +9,7 @@ import { startOfDay } from '../shared/dates';
 import { BookIcon, GearIcon, LayersIcon, PlayIcon, PlusIcon } from '../shared/ui/icons';
 import { EntryRow } from './EntryRow';
 import { Logo } from '../shared/ui/Logo';
+import { SyncBadge } from '../shared/ui/SyncBadge';
 import { QuickAdd } from './QuickAdd';
 import './home.css';
 
@@ -49,7 +50,7 @@ export function HomePage() {
     <div className="page home">
       <header className="home-bar mobile-only">
         <div className="brand"><Logo /><span>{t('app.name')}</span></div>
-        <Link to="/settings" className="icon-btn" aria-label={t('nav.settings')}><GearIcon /></Link>
+        <span className="home-bar-end"><SyncBadge quiet /><Link to="/settings" className="icon-btn" aria-label={t('nav.settings')}><GearIcon /></Link></span>
       </header>
 
       <div className="home-hello">

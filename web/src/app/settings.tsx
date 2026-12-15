@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import i18n from '../i18n';
-import { api } from '../shared/api/client';
+import { ApiError, api } from '../shared/api/client';
+
+const DIRTY = 'dict.settings.dirty'; // set while a change has not reached the server
 import { DEFAULTS, sanitize, withDefaults, type Settings } from '../shared/settings/model';
 import { readCachedSettings, writeCachedSettings } from '../shared/settings/storage';
 import { useAuth } from './auth';
@@ -44,9 +46,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const push = useCallback((s: Settings) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
+      localStorage.setItem(DIRTY, '1');
       api('/settings', { method: 'PUT', body: { settings: s } })
-        .then(() => setSyncError(false))
-        .catch(() => setSyncError(true));
+        .then(() => { localStorage.removeItem(DIRTY); setSyncError(false); })
+        .catch((e) => setSyncError(!(e instanceof ApiError && e.code === 'network')));
     }, 400);
   }, []);
 
@@ -56,7 +59,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     api<{ settings: unknown }>('/settings')
       .then(({ settings: stored }) => {
         if (cancelled) return;
-        if (stored && typeof stored === 'object' && Object.keys(stored).length > 0) {
+        if (localStorage.getItem(DIRTY)) {
+          push(readCachedSettings()); // changed offline: ours is newer
+        } else if (stored && typeof stored === 'object' && Object.keys(stored).length > 0) {
           const next = sanitize(withDefaults(DEFAULTS, stored));
           setSettings(next);
           writeCachedSettings(next);
@@ -66,6 +71,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => { /* offline: keep the local copy */ });
     return () => { cancelled = true; };
+  }, [userId, push]);
+
+  // Back online: send settings changed while offline.
+  useEffect(() => {
+    const on = () => { if (userId && localStorage.getItem(DIRTY)) push(readCachedSettings()); };
+    window.addEventListener('online', on);
+    return () => window.removeEventListener('online', on);
   }, [userId, push]);
 
   const update = useCallback((change: (s: Settings) => Settings) => {

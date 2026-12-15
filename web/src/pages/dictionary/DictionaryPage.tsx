@@ -6,6 +6,7 @@ import { KINDS, type Entry, type Kind, type Status } from '../../shared/api/type
 import { dayKey, dayLabel } from '../../shared/dates';
 import { CloseIcon, LayersIcon, PlusIcon, SearchIcon, TagIcon } from '../../shared/ui/icons';
 import { EntryRow } from '../EntryRow';
+import { SyncBadge } from '../../shared/ui/SyncBadge';
 
 // Groups entries (newest first) by the day they were added.
 function byDay(items: Entry[]) {
@@ -56,6 +57,7 @@ export function DictionaryPage() {
         <div>
           <h1>{t('dict.title')}</h1>
           {data && <div className="summary">{t('dict.summary', { count: total })}</div>}
+          <div className="mobile-only head-sync"><SyncBadge quiet /></div>
         </div>
         <div className="actions">
           <Link to="/dictionary/bulk" className="btn" title={t('dict.bulk')}><LayersIcon size={18} /><span className="desktop-only">{t('dict.bulk')}</span></Link>
@@ -81,7 +83,7 @@ export function DictionaryPage() {
             );
           })}
           <label className={`chip select-chip${status ? ' on' : ''}`}>
-            <span className={`dot st-${status || 'new'}`} aria-hidden="true" />
+            {status && <span className={`dot st-${status}`} aria-hidden="true" />}
             <select value={status} aria-label={t('dict.all_statuses')} onChange={(e) => set('status', e.target.value)}>
               <option value="">{t('dict.all_statuses')}</option>
               {(['new', 'learning', 'learned'] as const).map((st) => <option key={st} value={st}>{t(`status.${st}`)} · {data?.statuses[st] ?? 0}</option>)}

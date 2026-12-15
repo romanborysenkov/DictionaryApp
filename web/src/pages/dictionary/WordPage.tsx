@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { fileUrl, useDeleteEntry, useEntry } from '../../shared/api/entries';
 import { useSettings } from '../../app/settings';
+import { useSyncState } from '../../shared/local/hooks';
 import { canSpeak, speak } from '../../shared/speech';
 import { shortDate } from '../../shared/dates';
 import { LEARNED_STABILITY } from '../../shared/practice/fsrs';
@@ -19,6 +20,7 @@ export function WordPage() {
   const entry = useEntry(id);
   const del = useDeleteEntry();
   const e = entry.data;
+  const problem = useSyncState().problems.get(id ?? '');
   const back = () => (window.history.length > 1 ? navigate(-1) : navigate('/dictionary'));
 
   if (entry.isError) {
@@ -47,6 +49,7 @@ export function WordPage() {
         <button type="button" className="icon-btn danger" aria-label={t('word.delete')} title={t('word.delete')} onClick={remove} disabled={del.isPending}><TrashIcon /></button>
       </div>
       {del.isError && <p className="error">{errorText(del.error, t, i18n.language)}</p>}
+      {problem && <p className="problem-box" role="alert">{t('sync.problem', { message: problem })}</p>}
 
       <div className="word-badges">
         <span className="kind-badge">{t(`kinds.${e.kind}`)}</span>

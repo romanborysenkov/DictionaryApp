@@ -35,3 +35,4 @@
   }
   .tab.active { color: var(--accent-ink); font-weight: 650; }
 }
+.side-foot { margin-top: auto; padding: 0 4px; }

@@ -26,7 +26,7 @@ export function QuickAdd({ className = '' }: { className?: string }) {
       </label>
       {ok.length > 0 && <p className="muted small">{t('bulk.ready', { count: ok.length })}</p>}
       {bad.length > 0 && <p className="warn small">{t('bulk.bad_lines', { lines: bad.join(', ') })}</p>}
-      {add.isSuccess && (
+      {add.isSuccess && add.data && (
         <p className="ok small">
           {t('bulk.done', { created: add.data.created })}
           {add.data.skipped.length > 0 && <><br />{t('bulk.skipped', { list: add.data.skipped.join(', ') })}</>}

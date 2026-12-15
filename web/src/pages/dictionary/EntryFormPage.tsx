@@ -186,9 +186,10 @@ export function EntryFormPage() {
               <span>{t('form.picture')}</span>
               <div className="picture-edit">
                 {d.image_id && <img src={fileUrl(d.image_id)} alt="" />}
-                <label className="btn file-btn">
+                {!navigator.onLine && <span className="muted small">{t('sync.picture_offline')}</span>}
+                <label className="btn file-btn" aria-disabled={!navigator.onLine}>
                   <ImageIcon size={18} />{uploading ? t('form.uploading') : t('form.picture_choose')}
-                  <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => void pickImage(e.target.files?.[0])} />
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!navigator.onLine} onChange={(e) => void pickImage(e.target.files?.[0])} />
                 </label>
                 {d.image_id && <button type="button" className="btn" onClick={() => set({ image_id: null })}>{t('form.picture_remove')}</button>}
               </div>

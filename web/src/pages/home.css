@@ -19,3 +19,4 @@
 .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .section-head h2 { margin: 0; font-size: 17px; }
 .section-head a { font-size: 14px; font-weight: 600; text-decoration: none; }
+.home-bar-end { display: flex; align-items: center; gap: 4px; }

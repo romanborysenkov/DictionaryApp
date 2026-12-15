@@ -1,62 +1,63 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { api, upload } from './client';
-import type { BulkResult, Entry, EntryInput, EntryList, Kind, Status } from './types';
+// The dictionary, served from the local store (works offline; see shared/local/store.ts).
+import { upload } from './client';
+import type { Entry, EntryInput, BulkResult } from './types';
+import { DuplicateError, deleteEntry, findByText, putEntries, type LocalEntry } from '../local/store';
+import { allEntries } from '../local/store';
+import { useAction, useEntries, useEntry, type EntryFilters } from '../local/hooks';
+import { guessKind } from '../importText';
+import { derive } from '../local/store';
 
-export type EntryFilters = { q?: string; kind?: Kind | ''; tag?: string; status?: Status | ''; limit?: number };
+export { useEntries, useEntry };
+export type { EntryFilters };
 
-function query(f: EntryFilters) {
-  const p = new URLSearchParams();
-  if (f.q) p.set('q', f.q);
-  if (f.kind) p.set('kind', f.kind);
-  if (f.tag) p.set('tag', f.tag);
-  if (f.status) p.set('status', f.status);
-  if (f.limit) p.set('limit', String(f.limit));
-  const s = p.toString();
-  return s ? `?${s}` : '';
-}
-
-export const useEntries = (f: EntryFilters = {}) =>
-  useQuery({ queryKey: ['entries', f], queryFn: () => api<EntryList>(`/entries${query(f)}`), placeholderData: (prev) => prev });
-
-export const useEntry = (id: string | undefined) =>
-  useQuery({ queryKey: ['entry', id], queryFn: () => api<Entry>(`/entries/${id}`), enabled: !!id });
-
-function useInvalidate() {
-  const qc = useQueryClient();
-  return (entry?: Entry) => {
-    void qc.invalidateQueries({ queryKey: ['entries'] });
-    if (entry) qc.setQueryData(['entry', entry.id], entry);
+function toLocal(input: Partial<EntryInput>, id: string, created?: string): LocalEntry {
+  const now = new Date().toISOString();
+  const text = (input.text_en ?? '').trim();
+  return {
+    id, kind: input.kind ?? guessKind(text), text_en: text,
+    translations: [...new Set((input.translations ?? []).map((t) => t.trim()).filter(Boolean))].slice(0, 12),
+    transcription: input.transcription ?? '', part_of_speech: input.part_of_speech ?? '',
+    examples: (input.examples ?? []).filter((x) => x.en.trim()).slice(0, 10), notes: input.notes ?? '',
+    level: input.level ?? null, image_id: input.image_id ?? null,
+    tags: [...new Set((input.tags ?? []).map((t) => t.trim()).filter(Boolean))].slice(0, 20),
+    created_at: created ?? now, updated_at: now,
   };
 }
 
 export function useSaveEntry() {
-  const done = useInvalidate();
-  return useMutation({
-    mutationFn: ({ id, input }: { id?: string; input: EntryInput }) =>
-      id ? api<Entry>(`/entries/${id}`, { method: 'PUT', body: input })
-         : api<Entry>('/entries', { method: 'POST', body: { ...input, id: crypto.randomUUID() } }),
-    onSuccess: (e) => done(e),
+  return useAction(async ({ id, input }: { id?: string; input: EntryInput }): Promise<Entry> => {
+    const existing = id ? allEntries().get(id) : undefined;
+    const e = toLocal(input, id ?? crypto.randomUUID(), existing?.created_at);
+    await putEntries([e]);
+    return derive(e);
   });
 }
 
 export function useDeleteEntry() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (id: string) => api(`/entries/${id}`, { method: 'DELETE' }),
-    onSuccess: (_r, id) => {
-      qc.removeQueries({ queryKey: ['entry', id] });
-      void qc.invalidateQueries({ queryKey: ['entries'] });
-    },
-  });
+  return useAction((id: string) => deleteEntry(id));
 }
 
+/** Many at once (quick add, CSV): duplicates of existing entries, or within the list, are skipped. */
 export function useBulkAdd() {
-  const done = useInvalidate();
-  return useMutation({
-    mutationFn: (items: Partial<EntryInput>[]) => api<BulkResult>('/entries/bulk', { method: 'POST', body: { items } }),
-    onSuccess: () => done(),
+  return useAction(async (items: Partial<EntryInput>[]): Promise<BulkResult> => {
+    const seen = new Set<string>();
+    const fresh: LocalEntry[] = [];
+    const skipped: string[] = [];
+    const base = Date.now();
+    items.forEach((it, i) => {
+      const text = (it.text_en ?? '').trim();
+      const key = text.toLowerCase();
+      if (!text || !(it.translations ?? []).some((t) => t.trim())) return;
+      if (seen.has(key) || findByText(text)) { skipped.push(text); return; }
+      seen.add(key);
+      // keep the list order: later lines are "newer" by a millisecond
+      fresh.push(toLocal(it, crypto.randomUUID(), new Date(base + i).toISOString()));
+    });
+    if (fresh.length) await putEntries(fresh);
+    return { created: fresh.length, skipped };
   });
 }
 
+export { DuplicateError };
 export const uploadImage = (file: File) => upload<{ id: string }>('/files', file);
 export const fileUrl = (id: string) => `/api/v1/files/${id}`;

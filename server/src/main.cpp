@@ -50,6 +50,7 @@ int main(int argc, char** argv)
         http::registerSettingsRoutes(app, services);
         http::registerEntryRoutes(app, services);
         http::registerPracticeRoutes(app, services);
+        http::registerSyncRoutes(app, services);
         http::registerFileRoutes(app, services);
         http::registerSystemRoutes(app, services); // last: owns the catch-all 404
 

@@ -9,11 +9,13 @@ import { useAuth } from '../app/auth';
 import { useSettings } from '../app/settings';
 import { LogoutIcon, SpeakerIcon } from '../shared/ui/icons';
 import { Segmented } from '../shared/ui/Segmented';
+import { useInstall } from '../shared/install';
 import { canSpeak, speak } from '../shared/speech';
 
 function InterfaceSection() {
   const { t } = useTranslation();
   const { settings, update, syncError } = useSettings();
+  const install = useInstall();
   const setUi = (patch: Partial<Settings['ui']>) => update((s) => ({ ...s, ui: { ...s.ui, ...patch } }));
   return (
     <section className="card">
@@ -43,6 +45,12 @@ function InterfaceSection() {
         </div>
       </div>
       {syncError && <p className="warn">{t('settings.sync_failed')}</p>}
+      {install && (
+        <div className="setting">
+          <span className="setting-label">{t('sync.install')}<br /><span className="muted small">{t('sync.install_hint')}</span></span>
+          <button type="button" className="btn" onClick={() => void install()}>{t('sync.install')}</button>
+        </div>
+      )}
     </section>
   );
 }

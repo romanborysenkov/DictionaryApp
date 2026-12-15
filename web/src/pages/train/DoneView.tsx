@@ -33,7 +33,7 @@ export function DoneView({ outcomes, seconds, next, canAhead, pending, settings,
           <p className="muted">{goalDone ? t('train.done_goal') : next > 0 ? t('train.done_more_due', { count: next }) : t('home2.all_caught_up')}</p>
         </section>
         <div className="done-stats">
-          <div><b>{total}</b><span>{t('train.stat_cards')}</span></div>
+          <div><b>{total}</b><span>{t('train.stat_cards', { count: total })}</span></div>
           <div><b>{total ? Math.round((right / total) * 100) : 0}%</b><span>{t('train.stat_correct')}</span></div>
           <div><b>{seconds < 60 ? t('train.sec', { count: seconds }) : t('train.min', { count: Math.round(seconds / 60) })}</b><span>{t('train.stat_time')}</span></div>
         </div>

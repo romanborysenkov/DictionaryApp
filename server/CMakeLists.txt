@@ -46,6 +46,8 @@ add_executable(dict_server
     src/http/AuthRoutes.cpp
     src/http/EntryRoutes.cpp
     src/http/PracticeRoutes.cpp
+    src/http/SyncRoutes.cpp
+    src/http/Store.cpp
     src/http/FileRoutes.cpp
     src/http/SettingsRoutes.cpp
     src/http/SystemRoutes.cpp

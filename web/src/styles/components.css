@@ -129,3 +129,20 @@ a.row:hover { background: var(--surface-2); }
 .btn.big { min-height: 52px; font-size: 17px; }
 .center { text-align: center; }
 .bar-fill.done { background: var(--green); }
+
+/* Sync state. */
+.sync-badge {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.sync-badge.busy .sync-dot { background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+.sync-badge.off { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+.sync-badge.off .sync-dot { background: var(--amber); }
+.sync-badge.bad { background: var(--red-soft); border-color: transparent; color: var(--red); }
+.sync-badge.bad .sync-dot { background: var(--red); }
+@keyframes pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .sync-badge.busy .sync-dot { animation: none; } }
+.problem-mark { font-size: 11px; font-weight: 700; color: var(--red); background: var(--red-soft); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+.problem-box { font-size: 14px; color: var(--red); background: var(--red-soft); border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; }
+.head-sync { margin-top: 6px; } .head-sync:empty { display: none; }

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { api } from '../../shared/api/client';
 import { useBulkAdd } from '../../shared/api/entries';
-import type { EntryInput, EntryList } from '../../shared/api/types';
+import type { EntryInput } from '../../shared/api/types';
+import { allEntries, derive } from '../../shared/local/store';
 import { csvToEntries, entriesToCsv, parseCsv } from '../../shared/importText';
 import { errorText } from '../../shared/errorText';
 import { BackIcon, DownloadIcon, UploadIcon } from '../../shared/ui/icons';
@@ -42,8 +42,8 @@ function CsvSection() {
   const exportAll = async () => {
     setExportError('');
     try {
-      const all = await api<EntryList>('/entries?limit=5000');
-      const blob = new Blob([entriesToCsv(all.items)], { type: 'text/csv;charset=utf-8' });
+      const items = [...allEntries().values()].map(derive).sort((a, b) => a.created_at.localeCompare(b.created_at));
+      const blob = new Blob([entriesToCsv(items)], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `dictionary-${new Date().toISOString().slice(0, 10)}.csv`;

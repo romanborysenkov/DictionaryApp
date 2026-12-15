@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookIcon, CardsIcon, ChartIcon, GearIcon, HomeIcon, LayersIcon } from '../shared/ui/icons';
 import { Logo } from '../shared/ui/Logo';
+import { SyncBadge } from '../shared/ui/SyncBadge';
 import './shell.css';
 
 const NAV = [
@@ -31,6 +32,7 @@ export function AppShell() {
             <span>{t('nav.settings')}</span>
           </NavLink>
         </nav>
+        <div className="side-foot"><SyncBadge /></div>
       </aside>
 
       <main className="content">

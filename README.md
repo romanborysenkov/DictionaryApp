@@ -32,6 +32,10 @@ cd web && npm install && npm run dev         # → http://localhost:5190
 2. Authorized JavaScript origins: адреса сайту (наприклад, `http://localhost:5190`).
 3. Client ID → `DICT_GOOGLE_CLIENT_ID`. Кнопка Google зʼявиться на сторінці входу.
 
+## Офлайн і PWA
+Service worker працює лише у продакшн-збірці. Перевірити локально: `cd web && npm run build && npx vite preview` (порт 4190, /api проксіюється так само).
+На сервері `sw.js` треба віддавати з `Cache-Control: no-cache`, щоб оновлення доходили одразу.
+
 ## Дизайн
 Макет і правила інтерфейсу — `UI_KIT.md`.
 
@@ -40,5 +44,6 @@ cd web && npm install && npm run dev         # → http://localhost:5190
 bash server/tests/api_smoke.sh      # вхід і акаунт; проти запущеного сервера з ПОРОЖНЬОЮ базою
 bash server/tests/entries_smoke.sh  # словник; теж на порожній базі
 bash server/tests/practice_smoke.sh # тренування (картки, відповіді, статуси); теж на порожній базі
+bash server/tests/sync_smoke.sh     # синхронізація пристроїв; теж на порожній базі
 cd web && npm run build          # типи + збірка
 ```
